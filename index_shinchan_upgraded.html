@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小新中文樂園 · Học tiếng Trung vui vẻ</title>
+<style>
+:root{--ink:#40364d;--muted:#786f84;--pink:#ff8eb5;--lav:#a994f5;--mint:#8edfc8;--yellow:#ffe18b;--paper:#fffafd;--line:#f0e5f1}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff3f8,#f5f2ff 55%,#effcf8);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+header{padding:24px 18px 18px;text-align:center;background:#ffffffb8;border-bottom:1px solid var(--line)}
+.logo{font-size:13px;letter-spacing:2px;color:#927ccf;font-weight:800}.hero{font-size:clamp(25px,5vw,38px);margin:8px 0 4px}.hero span{color:#f078a6}.sub{color:var(--muted);font-size:14px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px 10px}
+nav button,.btn{border:0;border-radius:999px;padding:11px 16px;background:white;color:var(--ink);font-weight:750;cursor:pointer;box-shadow:0 4px 14px #66508012}
+nav button.active,.btn.primary{background:var(--lav);color:white}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1050px;margin:auto;padding:10px 16px 50px}.panel{display:none}.panel.active{display:block}
+.card{background:#ffffffdf;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 10px 28px #806a9a10;margin:12px 0}
+h2{margin:0 0 8px;font-size:23px}h3{margin:8px 0}.muted{color:var(--muted)}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.pill{display:inline-block;background:#f3edff;color:#7d68c2;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.bigword{font-size:52px;font-weight:900;line-height:1.2}.pinyin{font-size:20px;color:#927ccf}.meaning{font-size:19px;margin:7px 0 14px}
+.btn{margin:4px 4px 4px 0}.btn.pink{background:#ff9cbd;color:white}.btn.mint{background:#8edfc8;color:#214b43}.btn.yellow{background:#ffe18b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.word{border:1px solid var(--line);border-radius:18px;padding:14px;background:white}.word .han{font-size:30px;font-weight:850}.word small{display:block;color:var(--muted)}
+input{border:1px solid #e8dced;border-radius:13px;padding:12px;font:inherit;max-width:100%;width:100%;margin:6px 0}
+.progress{height:12px;background:#f0e9f5;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lav));width:0}
+.quizbox{text-align:center;padding:22px}.choice{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border:1px solid var(--line);border-radius:15px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.choice:hover{border-color:var(--lav);background:#faf7ff}.feedback{font-weight:800;min-height:28px;margin:12px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.lofi-dock{position:fixed;z-index:20;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;background:#fffef8f2;border:1px solid #e9dff1;border-radius:18px;box-shadow:0 8px 30px #44334d22;padding:10px 12px;display:flex;gap:10px;align-items:center;backdrop-filter:blur(10px)}.lofi-dock button{border:0;border-radius:99px;padding:9px 12px;background:#a994f5;color:white;font-weight:800}.lofi-dock input{width:90px;margin:0;padding:0}.lofi-dock small{color:var(--muted)}body{padding-bottom:76px}
+@media(max-width:560px){.bigword{font-size:42px}.card{padding:16px}nav button{padding:9px 12px}}
+
+.shin-buddy{width:104px;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;transform:rotate(-3deg)}
+.shin-face{width:66px;height:58px;background:#ffd9b5;border:3px solid #51404a;border-radius:48% 48% 42% 42%;position:relative;box-shadow:inset 0 -5px #f4b98e}
+.shin-face:before{content:"";position:absolute;left:8px;top:-10px;width:46px;height:19px;background:#24202a;border-radius:55% 55% 20% 20%;clip-path:polygon(0 0,100% 0,90% 75%,72% 42%,55% 100%,38% 45%,20% 85%)}
+.shin-face i,.shin-face b{position:absolute;top:27px;width:5px;height:9px;background:#28222a;border-radius:50%}
+.shin-face i{left:19px}.shin-face b{right:19px}
+.shin-face em{position:absolute;left:27px;bottom:8px;width:13px;height:6px;border-bottom:2px solid #8e4a50;border-radius:50%}
+.shin-shirt{width:53px;height:26px;background:#e94d4d;border:3px solid #51404a;border-radius:12px 12px 5px 5px;margin-top:-1px}
+.shin-buddy small{font-weight:900;color:#d85b63;font-size:11px;margin-top:3px}
+
+
+/* Các khu vực nâng cấp */
+.tool-title{font-size:clamp(24px,5vw,34px);font-weight:900;text-align:center;margin:14px 0}
+.flash-face{min-height:190px;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,#fff2f7,#f2efff);border:2px dashed #d8c8f2;border-radius:22px;margin:14px 0;padding:18px;cursor:pointer}
+.flash-face .han{font-size:64px;font-weight:900}.flash-face .answer{font-size:21px;color:var(--muted)}
+.canvas-wrap{background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden;touch-action:none}
+#writeCanvas{display:block;width:100%;height:280px;touch-action:none}
+.stat-number{font-size:30px;font-weight:900;color:#8a73d0}
+.shin-message{background:#fff4f8;border:1px solid #ffd6e5;border-radius:18px;padding:14px;margin:12px 0}
+.small-note{font-size:12px;color:var(--muted)}
+nav{position:relative}
+@media(max-width:560px){nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav button{white-space:nowrap}}
+
+</style>
+</head>
+<body>
+<header><div class="logo">✦ 小新中文樂園 ✦</div><div class="hero">Học tiếng Trung <span>vui nhộn cùng Shin-chan!</span> 🖍️</div><div class="sub">Bài 1 · 新同學 · The New Classmate</div></header>
+<nav>
+<button class="active" data-tab="learn">🌷 Học từ mới</button><button data-tab="listen">🎧 Nghe & đọc</button><button data-tab="talk">💬 Phản xạ</button><button data-tab="quiz">🧠 Kiểm tra</button><button data-tab="teacher">👩‍🏫 Theo dõi học sinh</button><button data-tab="flash">🃏 Flashcard</button><button data-tab="write">✍️ Tập viết</button><button data-tab="achieve">🏆 Thành tích</button><button data-tab="path">🗺️ Lộ trình</button><button data-tab="chatshin">💬 Nói với Shin</button>
+</nav>
+<main>
+<section id="learn" class="panel active">
+<div class="card row between"><div><span class="pill">BÀI 1 · TỪ VỰNG</span><h2>Chạm để khám phá từ mới ✨</h2><div class="muted">Nghe phát âm, xem Pinyin và nghĩa tiếng Việt.</div></div><div class="shin-buddy" aria-label="Nhân vật cậu bé hoạt hình vui nhộn"><div class="shin-face"><i></i><b></b><em></em></div><div class="shin-shirt"></div><small>しんちゃん!</small></div></div>
+<div class="card">
+<div class="row between"><button class="btn" id="prev">← Từ trước</button><span id="counter" class="pill"></span><button class="btn" id="next">Từ tiếp →</button></div>
+<div class="quizbox"><div class="bigword" id="han"></div><div class="pinyin" id="py"></div><div class="meaning" id="vi"></div><button class="btn primary" id="speak">🔊 Nghe phát âm</button><button class="btn pink" id="flip">🙈 Che / hiện nghĩa</button></div>
+<div class="progress"><i id="learnbar"></i></div>
+</div>
+<div class="card"><h3>🧺 Tất cả từ trong bài</h3><div class="grid" id="wordgrid"></div></div>
+</section>
+<section id="listen" class="panel">
+<div class="card"><span class="pill">AUDIO SÁCH GIÁO KHOA</span><h2>Nghe bài B1-01-1-2 🎧</h2><p class="muted">Nghe toàn bộ file MP3 bạn đã gửi. Có thể nghe lại nhiều lần.</p><audio controls preload="metadata" style="width:100%" src="B1-01-1-2.mp3"></audio><p class="muted" id="audiohint"></p></div>
+<div class="card"><h2>📣 Đọc từ mới theo máy</h2><p class="muted">Chọn một từ rồi nhấn nút nghe. Âm thanh dùng giọng tiếng Trung có sẵn trên thiết bị/trình duyệt.</p><div class="grid" id="readgrid"></div></div>
+</section>
+<section id="talk" class="panel">
+<div class="card"><span class="pill">PHẢN XẠ GIAO TIẾP</span><h2>🎭 Tình huống: Làm quen bạn mới</h2><p class="muted">Đọc câu hỏi, trả lời bằng tiếng Trung. Bạn có thể bấm nghe mẫu và dùng micro nếu trình duyệt hỗ trợ.</p>
+<div class="card" style="background:#fff6fa"><div class="pinyin" id="promptpy">Tā shì shéi?</div><div class="bigword" id="promptzh" style="font-size:34px">他是誰？</div><div id="promptvi">Anh ấy là ai?</div><button class="btn" id="promptSpeak">🔊 Nghe câu hỏi</button></div>
+<div class="row"><button class="btn mint" id="mic">🎙️ Bắt đầu nói</button><button class="btn" id="showmodel">💡 Xem câu trả lời mẫu</button><button class="btn" id="nextprompt">Câu tiếp theo →</button></div>
+<div id="speechout" class="feedback"></div><div id="model" class="muted"></div>
+</div>
+</section>
+<section id="quiz" class="panel">
+<div class="card"><span class="pill">THỬ THÁCH KHÔNG SAI MỘT TỪ</span><h2>🧠 Kiểm tra ghi nhớ</h2><p class="muted">Chọn nghĩa đúng. Quy tắc đặc biệt: chỉ cần sai 1 câu, bài kiểm tra sẽ quay lại từ đầu. Bạn phải hoàn thành toàn bộ lượt mà không sai câu nào mới được ghi nhận.</p>
+<div class="row between"><label style="flex:1">Tên học sinh<input id="student" placeholder="Nhập tên học sinh"></label><span class="pill" id="qcount">Câu 1/14</span></div><div class="progress"><i id="quizbar"></i></div>
+<div class="quizbox"><div class="bigword" id="qword"></div><div class="pinyin" id="qpinyin"></div><div id="choices"></div><div class="feedback" id="qfeedback"></div><div class="muted" id="restartnote"></div></div>
+</div>
+</section>
+<section id="teacher" class="panel">
+<div class="card"><span class="pill">KHU VỰC GIÁO VIÊN</span><h2>👩‍🏫 Nhật ký ôn tập</h2><p class="muted">Kết quả được lưu trên trình duyệt/thiết bị này. Muốn xem trên nhiều thiết bị hoặc quản lý cả lớp qua mạng, cần kết nối website với cơ sở dữ liệu và tài khoản giáo viên.</p>
+<div class="row"><button class="btn primary" id="refresh">🔄 Làm mới</button><button class="btn" id="export">⬇️ Tải báo cáo CSV</button><button class="btn pink" id="clear">Xóa lịch sử</button></div>
+<div id="stats" class="grid"></div><div style="overflow:auto"><table><thead><tr><th>Học sinh</th><th>Trạng thái</th><th>Số lượt làm</th><th>Lượt hoàn thành</th><th>Lần học gần nhất</th></tr></thead><tbody id="records"></tbody></table></div></div>
+</section>
+
+<section id="flash" class="panel">
+ <div class="card"><span class="pill">ÔN TẬP THÔNG MINH</span><h2>🃏 Flashcard nhớ lâu</h2><p class="muted">Chạm thẻ để lật. Sau khi tự nhớ nghĩa, chọn mức độ để lên lịch ôn lại. Dữ liệu lưu trên thiết bị này.</p>
+ <div class="row between"><span class="pill" id="flashCount">Thẻ 1</span><span class="pill" id="dueCount">Đến hạn: 0</span></div>
+ <div class="flash-face" id="flashCard" role="button" tabindex="0" aria-label="Chạm để lật flashcard"><div><div class="han" id="flashHan">新</div><div class="pinyin" id="flashPy">xīn</div><div class="answer" id="flashAnswer">Chạm để xem nghĩa</div></div></div>
+ <div class="row"><button class="btn" id="flashPrev">← Trước</button><button class="btn primary" id="flashFlip">Lật thẻ</button><button class="btn" id="flashNext">Tiếp →</button></div>
+ <p><b>Bà nhớ từ này đến mức nào?</b></p><div class="row"><button class="btn pink" id="againBtn">😵 Chưa nhớ</button><button class="btn yellow" id="hardBtn">🤔 Khó</button><button class="btn mint" id="easyBtn">🌟 Dễ nhớ</button></div>
+ <p class="small-note" id="flashFeedback">Chọn mức độ sau khi lật thẻ nhé.</p></div>
+</section>
+<section id="write" class="panel">
+ <div class="card"><span class="pill">LUYỆN NÉT CHỮ</span><h2>✍️ Tập viết chữ Hán</h2><p class="muted">Chọn chữ, nhìn mẫu rồi dùng ngón tay viết vào bảng. Đây là bảng luyện nét tự do, chưa tự chấm đúng thứ tự nét.</p>
+ <div class="row"><select id="writeSelect" style="width:auto;flex:1;padding:12px;border:1px solid #e8dced;border-radius:13px;font:inherit"></select><button class="btn" id="showGuide">Hiện mẫu</button></div>
+ <div class="canvas-wrap"><canvas id="writeCanvas"></canvas></div>
+ <div class="row"><button class="btn" id="clearCanvas">🧽 Xóa bảng</button><button class="btn primary" id="saveWriting">📸 Lưu bài viết</button></div><div class="small-note" id="writeStatus">Mẹo: viết chậm, giữ đúng tỷ lệ và cân đối chữ.</div>
+ </div>
+</section>
+<section id="achieve" class="panel">
+ <div class="card"><span class="pill">HỘI VIÊN SIÊU HỌC</span><h2>🏆 Thành tích học tập</h2><p class="muted">Huy hiệu được mở khóa theo hoạt động học trên trình duyệt này.</p><div class="grid" id="achievementGrid"></div></div>
+</section>
+<section id="path" class="panel">
+ <div class="card"><span class="pill">KẾ HOẠCH CỦA BÀ</span><h2>🗺️ Lộ trình học cá nhân</h2><p class="muted">Đánh dấu bài đã hoàn thành. Tiến độ được lưu tự động trên thiết bị.</p><div class="progress"><i id="pathBar"></i></div><h3 id="pathSummary">0/5 chặng</h3><div id="pathList"></div><div class="shin-message">🖍️ <b>Shin-chan:</b> Mỗi ngày học một chút thôi! Bà làm được mà!</div></div>
+</section>
+<section id="chatshin" class="panel">
+ <div class="card"><span class="pill">HỘI THOẠI CÙNG SHIN-CHAN</span><h2>💬 Shin-chan muốn nói chuyện!</h2><div class="row"><div class="shin-buddy"><div class="shin-face"><i></i><b></b><em></em></div><div class="shin-shirt"></div><small>しんちゃん!</small></div><div class="shin-message" id="shinLine">你好！你叫什麼名字？</div></div><div class="muted" id="shinTranslation">Xin chào! Bạn tên là gì?</div><button class="btn" id="shinHear">🔊 Nghe Shin nói</button><div class="row"><input id="shinReply" placeholder="Nhập câu trả lời bằng tiếng Trung…" style="flex:1"><button class="btn primary" id="shinSend">Gửi</button></div><div id="shinFeedback" class="feedback"></div><button class="btn mint" id="shinNext">Câu tiếp theo →</button><p class="small-note">Có thể dùng micro trong mục Phản xạ để luyện nói. Shin-chan sẽ cổ vũ bà cố gắng!</p></div>
+</section>
+
+</main><div class="lofi-dock"><button id="lofiToggle" type="button">▶ Lo-fi</button><div style="flex:1;min-width:0"><b>🎧 Nhạc học tập</b><br><small id="lofiStatus">Chạm phát để nghe · cần file lofi.mp3</small></div><label class="small-note" for="lofiVolume">Âm lượng</label><input id="lofiVolume" type="range" min="0" max="100" value="18"></div><audio id="lofiAudio" src="lofi.mp3" loop preload="none"></audio><footer>🖍️ Học vui như Shin-chan quậy phá – mỗi ngày tiến bộ một chút nhé! ⭐</footer>
+<script>
+const words=[
+['新','xīn','mới'],['同學','tóngxué','bạn học'],['她','tā','cô ấy; cô ta'],['誰','shéi','ai'],['叫','jiào','được gọi là; tên là'],['姓','xìng','mang họ'],['很','hěn','rất'],['可愛','kě’ài','đáng yêu; dễ thương'],['哪','nǎ / něi','nào'],['國','guó','quốc gia'],['妳','nǐ','bạn (nữ)'],['知道','zhīdào','biết'],['嗎','ma','trợ từ câu hỏi Có/Không'],['漂亮','piàoliang','xinh đẹp']
+];
+const countries=[['日本','Rìběn','Nhật Bản'],['臺灣','Táiwān','Đài Loan'],['中國','Zhōngguó','Trung Quốc'],['美國','Měiguó','Mỹ'],['英國','Yīngguó','Anh']];
+let idx=0,showMeaning=true,qidx=0,attempts=0,completed=0,wrong=false;
+const $=id=>document.getElementById(id);
+// Nhạc nền Lo-fi: phát khi người học chủ động bấm (quy định autoplay của iPhone)
+const lofi=$('lofiAudio');let lofiPlaying=false,lofiVolume=0.18;
+$('lofiVolume').oninput=e=>{lofiVolume=Number(e.target.value)/100;lofi.volume=lofiVolume};
+$('lofiToggle').onclick=async()=>{if(!lofiPlaying){try{lofi.volume=lofiVolume;await lofi.play();lofiPlaying=true;$('lofiToggle').textContent='Ⅱ Tạm dừng';$('lofiStatus').textContent='Đang phát nhạc nền';}catch(e){$('lofiStatus').textContent='Chưa tìm thấy lofi.mp3 hoặc chưa thể phát. Hãy tải file MP3 lên cùng thư mục index.html.'}}else{lofi.pause();lofiPlaying=false;$('lofiToggle').textContent='▶ Lo-fi';$('lofiStatus').textContent='Đã tạm dừng';}};
+function duckLofi(){if(lofiPlaying){lofi.volume=Math.max(0.04,lofiVolume*0.22);speechSynthesis.onend=()=>{lofi.volume=lofiVolume};}}
+
+function speak(text){if(!('speechSynthesis'in window)){alert('Thiết bị chưa hỗ trợ đọc tự động.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='zh-TW';u.rate=.82;u.onstart=duckLofi;u.onend=()=>{if(lofiPlaying)lofi.volume=lofiVolume};speechSynthesis.speak(u)}
+function renderWord(){let w=words[idx];$('han').textContent=w[0];$('py').textContent=w[1];$('vi').textContent=showMeaning?w[2]:'Nghĩa đã được che 🙈';$('counter').textContent=`${idx+1}/${words.length}`;$('learnbar').style.width=((idx+1)/words.length*100)+'%'}
+$('prev').onclick=()=>{idx=(idx+words.length-1)%words.length;renderWord()};$('next').onclick=()=>{idx=(idx+1)%words.length;renderWord()};$('speak').onclick=()=>speak(words[idx][0]);$('flip').onclick=()=>{showMeaning=!showMeaning;renderWord()};
+$('wordgrid').innerHTML=words.map((w,i)=>`<div class="word"><div class="han">${w[0]}</div><b>${w[1]}</b><small>${w[2]}</small><button class="btn" onclick="speak('${w[0]}')">🔊 Nghe</button><button class="btn" onclick="idx=${i};showMeaning=true;renderWord();document.querySelector('[data-tab=learn]').click()">Học từ này</button></div>`).join('');
+$('readgrid').innerHTML=words.map(w=>`<div class="word"><div class="han">${w[0]}</div><small>${w[1]} · ${w[2]}</small><button class="btn primary" onclick="speak('${w[0]}')">🔊 Đọc từ</button></div>`).join('')+countries.map(w=>`<div class="word"><div class="han">${w[0]}</div><small>${w[1]} · ${w[2]}</small><button class="btn primary" onclick="speak('${w[0]}')">🔊 Đọc</button></div>`).join('');
+const dialogs=[['他是誰？','Tā shì shéi?','Anh ấy là ai？','他是新同學。'],['妳知道嗎？','Nǐ zhīdào ma?','Bạn có biết không？','我知道。'],['你是哪國人？','Nǐ shì nǎ guó rén?','Bạn là người nước nào？','我是臺灣人。'],['她很漂亮。','Tā hěn piàoliang.','Cô ấy rất xinh đẹp。','她很可愛。']];
+let di=0;function dialog(){let d=dialogs[di];$('promptzh').textContent=d[0];$('promptpy').textContent=d[1];$('promptvi').textContent=d[2];$('model').textContent=''}dialog();
+$('promptSpeak').onclick=()=>speak(dialogs[di][0]);$('nextprompt').onclick=()=>{di=(di+1)%dialogs.length;dialog();$('speechout').textContent=''};
+$('showmodel').onclick=()=>{$('model').textContent='Câu trả lời mẫu: '+dialogs[di][3];speak(dialogs[di][3])};
+let recognition;const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').onclick=()=>{if(!SpeechRecognition){$('speechout').textContent='Trình duyệt này chưa hỗ trợ nhận dạng giọng nói. Hãy thử Chrome hoặc Edge.';return}recognition=new SpeechRecognition();recognition.lang='zh-TW';recognition.interimResults=false;recognition.onresult=e=>$('speechout').textContent='Bạn vừa nói: '+e.results[0][0].transcript;recognition.onerror=()=> $('speechout').textContent='Chưa nghe rõ, bạn thử lại nhé!';recognition.start();$('speechout').textContent='Đang nghe… hãy nói tiếng Trung nhé.'};
+function shuffled(a){return [...a].sort(()=>Math.random()-.5)}
+function startQuiz(){qidx=0;attempts++;wrong=false;$('restartnote').textContent='';renderQuestion()}
+function renderQuestion(){let w=words[qidx];$('qword').textContent=w[0];$('qpinyin').textContent=w[1];$('qcount').textContent=`Câu ${qidx+1}/${words.length}`;$('quizbar').style.width=(qidx/words.length*100)+'%';$('qfeedback').textContent='';let opts=shuffled([w[2],...shuffled(words.filter(x=>x!==w)).slice(0,3).map(x=>x[2])]);$('choices').innerHTML=opts.map(o=>`<button class="choice">${o}</button>`).join('');[...$('choices').children].forEach(b=>b.onclick=()=>answer(b.textContent,w[2]))}
+function answer(selected,correct){if(selected!==correct){$('qfeedback').textContent='🙈 Chưa đúng! Không sao, mình quay lại từ đầu nhé!';$('qfeedback').style.color='#d75b86';$('restartnote').textContent=`Bạn đã làm ${qidx+1} câu. Lượt này không được tính; bắt đầu lại từ từ số 1…`;saveAttempt(false);setTimeout(()=>startQuiz(),1200);return}
+$('qfeedback').textContent='🎉 Chính xác! Giỏi quá!';$('qfeedback').style.color='#269b78';qidx++;if(qidx===words.length){completed++;$('quizbar').style.width='100%';$('qcount').textContent='Hoàn thành 14/14';$('qword').textContent='太棒了！🌟';$('qpinyin').textContent='Tài bàng le!';$('choices').innerHTML='<p>Bạn đã hoàn thành không sai câu nào!</p><button class="btn primary" onclick="startQuiz()">Ôn lại từ đầu</button>';saveAttempt(true)}else setTimeout(renderQuestion,650)}
+function getRecords(){try{return JSON.parse(localStorage.getItem('chineseStudyRecords')||'{}')}catch(e){return {}}}
+function saveAttempt(ok){let name=$('student').value.trim()||'Học sinh';let r=getRecords();if(!r[name])r[name]={attempts:0,completed:0,last:'',status:'Chưa hoàn thành'};r[name].attempts++;if(ok)r[name].completed++;r[name].last=new Date().toLocaleString('vi-VN');r[name].status=ok?'Đã hoàn thành lượt không sai':'Đang ôn tập';localStorage.setItem('chineseStudyRecords',JSON.stringify(r));renderTeacher()}
+function renderTeacher(){let r=getRecords(),names=Object.keys(r);$('stats').innerHTML=`<div class="word"><h2>${names.length}</h2><small>Học sinh có dữ liệu</small></div><div class="word"><h2>${names.reduce((a,n)=>a+r[n].attempts,0)}</h2><small>Tổng lượt làm</small></div><div class="word"><h2>${names.reduce((a,n)=>a+r[n].completed,0)}</h2><small>Lượt hoàn thành sạch lỗi</small></div>`;$('records').innerHTML=names.length?names.map(n=>`<tr><td>${n}</td><td>${r[n].status}</td><td>${r[n].attempts}</td><td>${r[n].completed}</td><td>${r[n].last}</td></tr>`).join(''):'<tr><td colspan="5">Chưa có dữ liệu. Hãy hoàn thành một lượt kiểm tra nhé!</td></tr>'}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');if(b.dataset.tab==='teacher')renderTeacher()});
+$('refresh').onclick=renderTeacher;$('clear').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử trên thiết bị này?')){localStorage.removeItem('chineseStudyRecords');renderTeacher()}};
+$('export').onclick=()=>{let r=getRecords(),rows=[['Học sinh','Trạng thái','Số lượt làm','Lượt hoàn thành','Lần gần nhất'],...Object.entries(r).map(([n,v])=>[n,v.status,v.attempts,v.completed,v.last])];let csv=rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='bao-cao-on-tap.csv';a.click()};
+renderWord();startQuiz();renderTeacher();
+
+// ===== NÂNG CẤP: flashcard, viết, thành tích, lộ trình, hội thoại =====
+const flashState = (()=>{try{return JSON.parse(localStorage.getItem('shinFlash')||'{}')}catch(e){return {}}})();
+let flashIndex=0,flashRevealed=false;
+function saveFlash(){localStorage.setItem('shinFlash',JSON.stringify(flashState))}
+function dueWords(){const now=Date.now();return words.filter(w=>!flashState[w[0]]||!flashState[w[0]].due||flashState[w[0]].due<=now)}
+function renderFlash(){
+ const w=words[flashIndex];$('flashHan').textContent=w[0];$('flashPy').textContent=w[1];
+ $('flashAnswer').textContent=flashRevealed?w[2]:'Chạm để xem nghĩa';
+ $('flashCount').textContent=`Thẻ ${flashIndex+1}/${words.length}`;$('dueCount').textContent=`Đến hạn: ${dueWords().length}`;
+}
+function flipFlash(){flashRevealed=!flashRevealed;renderFlash()}
+$('flashCard').onclick=flipFlash;$('flashFlip').onclick=flipFlash;
+$('flashCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipFlash()}};
+$('flashPrev').onclick=()=>{flashIndex=(flashIndex+words.length-1)%words.length;flashRevealed=false;renderFlash()};
+$('flashNext').onclick=()=>{flashIndex=(flashIndex+1)%words.length;flashRevealed=false;renderFlash()};
+function rateFlash(level){const w=words[flashIndex],days=level==='again'?0:level==='hard'?1:3;flashState[w[0]]={due:Date.now()+days*86400000,level,seen:(flashState[w[0]]?.seen||0)+1};saveFlash();flashRevealed=false;$('flashFeedback').textContent=level==='again'?'Không sao! Ôn lại từ này sau một lát nhé.':level==='hard'?'Đã hẹn ôn lại ngày mai.':'Tuyệt! Hẹn ôn lại sau 3 ngày.';flashIndex=(flashIndex+1)%words.length;renderFlash();updateAchievements()}
+$('againBtn').onclick=()=>rateFlash('again');$('hardBtn').onclick=()=>rateFlash('hard');$('easyBtn').onclick=()=>rateFlash('easy');renderFlash();
+
+// Bảng tập viết bằng cảm ứng / chuột
+const wc=$('writeCanvas'),ctx=wc.getContext('2d');let drawing=false,guideVisible=true;
+function setupCanvas(){const rect=wc.getBoundingClientRect(),dpr=window.devicePixelRatio||1;wc.width=Math.round(rect.width*dpr);wc.height=Math.round(280*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#51445f';drawGuide()}
+function drawGuide(){ctx.clearRect(0,0,wc.width,wc.height);if(guideVisible){const dpr=window.devicePixelRatio||1;ctx.save();ctx.scale(1,1);ctx.font='170px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#eee8f3';ctx.fillText($('writeSelect').value||'新',wc.width/(2*dpr),140);ctx.restore()}}
+function pos(e){const r=wc.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+wc.addEventListener('pointerdown',e=>{drawing=true;wc.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
+wc.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>wc.addEventListener(ev,()=>drawing=false));
+$('writeSelect').innerHTML=words.map(w=>`<option value="${w[0]}">${w[0]} · ${w[1]} · ${w[2]}</option>`).join('');
+$('writeSelect').onchange=()=>{guideVisible=true;setupCanvas()};$('showGuide').onclick=()=>{guideVisible=!guideVisible;setupCanvas()};
+$('clearCanvas').onclick=()=>setupCanvas();
+$('saveWriting').onclick=()=>{const a=document.createElement('a');a.download='luyen-viet-'+$('writeSelect').value+'.png';a.href=wc.toDataURL('image/png');a.click();$('writeStatus').textContent='Đã tạo ảnh bài viết để bà lưu vào máy.';updateAchievements()};
+window.addEventListener('resize',setupCanvas);setupCanvas();
+
+// Thành tích cục bộ
+function getAchievementData(){try{return JSON.parse(localStorage.getItem('shinAchievements')||'{}')}catch(e){return {}}}
+function updateAchievements(){const a=getAchievementData();a.flash=Object.keys(flashState).length;a.quiz=Number(a.quiz||0);a.writing=Number(a.writing||0);localStorage.setItem('shinAchievements',JSON.stringify(a));renderAchievements()}
+function renderAchievements(){const a=getAchievementData();const items=[['🌱','Bắt đầu hành trình','Mở website và học từ mới',true],['🃏','Người sưu tầm thẻ','Đã ôn ít nhất 5 flashcard',(a.flash||0)>=5],['✍️','Nét chữ chăm chỉ','Lưu ít nhất một bài viết',(a.writing||0)>=1],['🏆','Chiến thắng đầu tiên','Hoàn thành một bài kiểm tra',(a.quiz||0)>=1],['🔥','Kiên trì mỗi ngày','Tiếp tục luyện tập thường xuyên',(a.flash||0)>=10]];$('achievementGrid').innerHTML=items.map(x=>`<div class="word"><div style="font-size:30px">${x[0]}</div><b>${x[1]}</b><small>${x[2]}</small><span class="pill" style="margin-top:8px">${x[3]?'Đã mở khóa':'Chưa mở khóa'}</span></div>`).join('')}
+const oldSaveWriting=$('saveWriting').onclick;
+$('saveWriting').onclick=()=>{oldSaveWriting();const a=getAchievementData();a.writing=(a.writing||0)+1;localStorage.setItem('shinAchievements',JSON.stringify(a));renderAchievements()};
+renderAchievements();
+
+// Lộ trình học
+const pathSteps=['Làm quen 14 từ vựng Bài 1','Nghe và đọc to từng từ','Ôn tập bằng flashcard','Luyện hội thoại làm quen','Hoàn thành bài kiểm tra'];
+function getPath(){try{return JSON.parse(localStorage.getItem('shinPath')||'[]')}catch(e){return []}}
+function renderPath(){const done=getPath();$('pathList').innerHTML=pathSteps.map((s,i)=>`<label class="word" style="display:flex;gap:10px;align-items:center;margin:8px 0"><input type="checkbox" data-step="${i}" ${done.includes(i)?'checked':''} style="width:auto;margin:0"><span>${s}</span></label>`).join('');$('pathSummary').textContent=`${done.length}/${pathSteps.length} chặng đã hoàn thành`;$('pathBar').style.width=(done.length/pathSteps.length*100)+'%';$('pathList').querySelectorAll('input').forEach(c=>c.onchange=()=>{let d=getPath();d=c.checked?[...new Set([...d,Number(c.dataset.step)])]:d.filter(x=>x!==Number(c.dataset.step));localStorage.setItem('shinPath',JSON.stringify(d));renderPath()})}
+renderPath();
+
+// Hội thoại có gợi ý, Shin-chan cổ vũ
+const shinChats=[['你好！你叫什麼名字？','Xin chào! Bạn tên là gì?',['我叫小美。','我叫安安。'],'太棒了！你說得很好！🌟'],['你是哪國人？','Bạn là người nước nào?',['我是臺灣人。','我是越南人。'],'厲害！繼續加油！🎉'],['你喜歡中文嗎？','Bạn có thích tiếng Trung không?',['我喜歡中文。','我很喜歡中文。'],'耶！每天學一點點！❤️'],['她很漂亮，對嗎？','Cô ấy rất xinh đẹp, đúng không?',['對，她很漂亮。','對。'],'答得好！Shin-chan 給你一個讚！👍']];
+let shinChatIndex=0;
+function renderShinChat(){const c=shinChats[shinChatIndex];$('shinLine').textContent=c[0];$('shinTranslation').textContent=c[1];$('shinReply').value='';$('shinFeedback').textContent=''}
+$('shinHear').onclick=()=>speak(shinChats[shinChatIndex][0]);
+$('shinNext').onclick=()=>{shinChatIndex=(shinChatIndex+1)%shinChats.length;renderShinChat()};
+$('shinSend').onclick=()=>{const val=$('shinReply').value.trim();if(!val){$('shinFeedback').textContent='Nhập câu trả lời trước nhé!';return}const c=shinChats[shinChatIndex];const ok=c[2].some(x=>val===x||val.includes(x.slice(0,2)));$('shinFeedback').textContent=ok?c[3]:'Shin-chan: Không sao đâu! Bà thử xem câu mẫu nhé: '+c[2][0];if(ok)speak('太棒了！你說得很好！');updateAchievements()};
+renderShinChat();
+
+// Kết nối thành tích với bài kiểm tra hiện có
+const originalSaveAttempt=saveAttempt;
+saveAttempt=function(ok){originalSaveAttempt(ok);if(ok){const a=getAchievementData();a.quiz=(a.quiz||0)+1;localStorage.setItem('shinAchievements',JSON.stringify(a));renderAchievements()}};
+
+</script>
+</body></html>
