@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master 中文 · Học tiếng Trung Phồn thể</title>
+<style>
+:root{
+  --ink:#362f45;
+  --muted:#6f677e;
+  --pink:#ff85b1;
+  --lav:#7c65e8;
+  --mint:#57cfa9;
+  --yellow:#ffd86b;
+  --paper:#ffffff;
+  --line:#ece4f4;
+  --soft:#f7f4fc;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(155deg,#fff5f9 0%,#f4f1ff 52%,#eefcf7 100%);
+  color:var(--ink);
+  font-family:ui-rounded,"PingFang TC","Noto Sans TC","Trebuchet MS",system-ui,sans-serif;
+  padding-bottom:84px;
+}
+header{
+  padding:20px 16px 16px;
+  text-align:center;
+  background:rgba(255,255,255,.92);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(8px);
+}
+.logo{
+  display:inline-block;
+  font-size:12px;
+  letter-spacing:1.8px;
+  color:var(--lav);
+  background:#f1edff;
+  padding:5px 12px;
+  border-radius:999px;
+  font-weight:800;
+}
+.hero{
+  font-size:clamp(24px,5.5vw,36px);
+  margin:8px 0 4px;
+  font-weight:900;
+}
+.hero span{color:#e65b90}
+.sub{color:var(--muted);font-size:14px}
+nav{
+  display:flex;
+  gap:8px;
+  justify-content:flex-start;
+  overflow-x:auto;
+  flex-wrap:nowrap;
+  padding:12px 14px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+nav button,.btn{
+  border:0;
+  border-radius:999px;
+  padding:10px 15px;
+  background:#fff;
+  color:var(--ink);
+  font-weight:750;
+  font-size:13.5px;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgba(84,64,120,.08);
+  white-space:nowrap;
+  transition:transform .12s ease,background .15s ease;
+}
+nav button:active,.btn:active{transform:scale(.97)}
+nav button.active,.btn.primary{background:var(--lav);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1050px;margin:auto;padding:8px 14px 40px}
+.panel{display:none}
+.panel.active{display:block}
+.card{
+  background:rgba(255,255,255,.95);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 10px 26px rgba(96,76,136,.07);
+  margin:12px 0;
+}
+h2{margin:0 0 6px;font-size:21px}
+h3{margin:10px 0 6px;font-size:16px}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.pill{
+  display:inline-block;
+  background:#f1edff;
+  color:#6650d4;
+  padding:5px 11px;
+  border-radius:99px;
+  font-size:12px;
+  font-weight:800;
+}
+.bigword{font-size:54px;font-weight:900;line-height:1.2}
+.pinyin{font-size:20px;color:var(--lav);font-weight:700}
+.meaning{font-size:19px;margin:6px 0 12px;font-weight:700}
+.word-meta{
+  max-width:620px;
+  margin:0 auto 14px;
+  text-align:left;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px 14px;
+  font-size:14px;
+  line-height:1.55;
+}
+.word-meta div{margin:4px 0}
+.word-illust{
+  font-size:38px;
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.btn{margin:3px 4px 3px 0}
+.btn.pink{background:#ff7aa9;color:#fff}
+.btn.mint{background:var(--mint);color:#133d31}
+.btn.yellow{background:var(--yellow);color:#423309}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+.word{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  background:#fff;
+}
+.word .han{font-size:30px;font-weight:850}
+.word small{display:block;color:var(--muted);margin-top:3px;line-height:1.4}
+input,select{
+  border:1px solid #dfd4ec;
+  border-radius:13px;
+  padding:11px 12px;
+  font:inherit;
+  max-width:100%;
+  width:100%;
+  margin:6px 0;
+  background:#fff;
+  color:var(--ink);
+}
+.progress{height:11px;background:#efe9f7;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lav));width:0;transition:width .25s ease}
+.quizbox{text-align:center;padding:16px 10px}
+.choice{
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:8px 0;
+  padding:13px 15px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+  cursor:pointer;
+}
+.choice:hover{border-color:var(--lav);background:#faf7ff}
+.feedback{font-weight:800;min-height:28px;margin:10px 0}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13.5px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+.lofi-dock{
+  position:fixed;
+  z-index:20;
+  left:10px;
+  right:10px;
+  bottom:10px;
+  max-width:540px;
+  margin:auto;
+  background:rgba(255,254,248,.95);
+  border:1px solid #e6dcf2;
+  border-radius:18px;
+  box-shadow:0 8px 28px rgba(68,51,77,.15);
+  padding:9px 12px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  backdrop-filter:blur(10px);
+}
+.lofi-dock button{
+  border:0;
+  border-radius:99px;
+  padding:8px 12px;
+  background:var(--lav);
+  color:#fff;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+}
+.lofi-dock input{width:84px;margin:0;padding:0}
+.lofi-dock small{color:var(--muted);font-size:11.5px}
+
+.mascot-badge{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#fff6fa;
+  border:1px solid #ffdbe8;
+  border-radius:18px;
+  padding:10px 14px;
+}
+.mascot-avatar{
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#ff9bc2,#9c87f7);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  font-weight:900;
+  flex-shrink:0;
+}
+.tool-title{font-size:clamp(22px,5vw,32px);font-weight:900;text-align:center;margin:12px 0}
+.flash-face{
+  min-height:200px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  background:linear-gradient(135deg,#fff3f8,#f3f0ff);
+  border:2px dashed #d5c5f3;
+  border-radius:22px;
+  margin:14px 0;
+  padding:18px;
+  cursor:pointer;
+}
+.flash-face .han{font-size:62px;font-weight:900}
+.flash-face .answer{font-size:18px;color:var(--muted);margin-top:8px;line-height:1.5}
+.canvas-wrap{background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden;touch-action:none;margin:10px 0}
+#writeCanvas{display:block;width:100%;height:280px;touch-action:none}
+.buddy-note{
+  background:#fff5f9;
+  border:1px solid #ffd9e7;
+  border-radius:16px;
+  padding:13px 15px;
+  margin:12px 0;
+  line-height:1.5;
+}
+.small-note{font-size:12.5px;color:var(--muted);line-height:1.45}
+.cloud-box{
+  background:#f5f2ff;
+  border:1px dashed #b9a7f5;
+  border-radius:16px;
+  padding:14px;
+  margin-top:12px;
+  font-size:13.5px;
+  line-height:1.55;
+}
+@media(max-width:560px){
+  .bigword{font-size:44px}
+  .card{padding:15px}
+  .lofi-dock label{display:none}
+  .lofi-dock input{width:70px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✦ MASTER 中文 · PHỒN THỂ ✦</div>
+  <div class="hero">Master <span>中文</span></div>
+  <div class="sub">Học tiếng Trung Phồn thể dễ nhớ, chuẩn chỉnh &amp; thân thiện trên điện thoại · Bài 1: 新同學</div>
+</header>
+
+<nav aria-label="Danh mục học tập">
+  <button class="active" data-tab="learn">🌷 Học từ mới</button>
+  <button data-tab="listen">🎧 Nghe &amp; đọc</button>
+  <button data-tab="talk">💬 Phản xạ</button>
+  <button data-tab="quiz">🧠 Kiểm tra</button>
+  <button data-tab="teacher">👩‍🏫 Giáo viên &amp; Lớp</button>
+  <button data-tab="flash">🃏 Flashcard</button>
+  <button data-tab="write">✍️ Tập viết</button>
+  <button data-tab="achieve">🏆 Thành tích</button>
+  <button data-tab="path">🗺️ Lộ trình</button>
+  <button data-tab="chatshin">💬 Hội thoại</button>
+</nav>
+
+<main>
+  <!-- 1. HỌC TỪ MỚI -->
+  <section id="learn" class="panel active">
+    <div class="card row between">
+      <div style="flex:1;min-width:220px">
+        <span class="pill">BÀI 1 · TỪ VỰNG PHỒ THỂ</span>
+        <h2>Khám phá từ mới từng bước</h2>
+        <div class="muted">Xem hình minh họa, nghe phát âm chuẩn, đọc cách dùng và câu ví dụ thực tế.</div>
+      </div>
+      <div class="mascot-badge">
+        <div class="mascot-avatar">文</div>
+        <div>
+          <div style="font-weight:800;font-size:14px">Trợ lý Master 中文</div>
+          <div class="small-note">Mỗi ngày 10–15 phút là nhớ lâu!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row between">
+        <button class="btn" id="prev">← Từ trước</button>
+        <span id="counter" class="pill"></span>
+        <button class="btn" id="next">Từ tiếp →</button>
+      </div>
+      <div class="quizbox">
+        <div class="word-illust" id="illust"></div>
+        <div class="bigword" id="han"></div>
+        <div class="pinyin" id="py"></div>
+        <div class="meaning" id="vi"></div>
+        <div class="word-meta" id="metaBox"></div>
+        <button class="btn primary" id="speak">🔊 Nghe phát âm</button>
+        <button class="btn pink" id="flip">🙈 Che / hiện nghĩa</button>
+      </div>
+      <div class="progress"><i id="learnbar"></i></div>
+    </div>
+
+    <div class="card">
+      <h3>🧺 Danh sách từ vựng trong bài</h3>
+      <div class="grid" id="wordgrid"></div>
+    </div>
+  </section>
+
+  <!-- 2. NGHE & ĐỌC -->
+  <section id="listen" class="panel">
+    <div class="card">
+      <span class="pill">AUDIO BÀI HỌC</span>
+      <h2>Nghe bài B1-01-1-2</h2>
+      <p class="muted">Nghe file âm thanh bài học và phát lại nhiều lần để quen ngữ điệu tiếng Trung Phồn thể.</p>
+      <audio controls preload="metadata" style="width:100%" src="B1-01-1-2.mp3"></audio>
+      <p class="small-note" id="audiohint"></p>
+    </div>
+    <div class="card">
+      <h2>📣 Luyện đọc từ vựng &amp; quốc gia</h2>
+      <p class="muted">Chạm vào từng từ để nghe phát âm (sử dụng giọng đọc tiếng Trung có trên thiết bị của bạn).</p>
+      <div class="grid" id="readgrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. PHẢN XẠ -->
+  <section id="talk" class="panel">
+    <div class="card">
+      <span class="pill">PHẢN XẠ GIAO TIẾP</span>
+      <h2>🎭 Tình huống: Làm quen bạn mới</h2>
+      <p class="muted">Nghe câu hỏi, tự trả lời bằng tiếng Trung, xem đáp án mẫu hoặc thử thu âm nếu trình duyệt hỗ trợ.</p>
+      <div class="card" style="background:#fff7fb">
+        <div class="pinyin" id="promptpy"></div>
+        <div class="bigword" id="promptzh" style="font-size:34px"></div>
+        <div id="promptvi" style="margin-top:6px;font-weight:700"></div>
+        <button class="btn" id="promptSpeak" style="margin-top:10px">🔊 Nghe câu hỏi</button>
+      </div>
+      <div class="row">
+        <button class="btn mint" id="mic">🎙️ Bắt đầu nói</button>
+        <button class="btn" id="showmodel">💡 Xem câu trả lời mẫu</button>
+        <button class="btn" id="nextprompt">Câu tiếp theo →</button>
+      </div>
+      <div id="speechout" class="feedback"></div>
+      <div id="model" class="muted"></div>
+    </div>
+  </section>
+
+  <!-- 4. KIỂM TRA -->
+  <section id="quiz" class="panel">
+    <div class="card">
+      <span class="pill">THỬ THÁCH CHÍNH XÁC</span>
+      <h2>🧠 Kiểm tra ghi nhớ từ vựng</h2>
+      <p class="muted">Chọn nghĩa tiếng Việt đúng. Quy tắc: chỉ cần sai 1 câu, lượt làm sẽ quay lại từ câu 1 để đảm bảo bạn nắm chắc toàn bộ từ.</p>
+      <div class="row between">
+        <label style="flex:1">Tên học sinh<input id="student" placeholder="Nhập tên học sinh"></label>
+        <span class="pill" id="qcount">Câu 1/14</span>
+      </div>
+      <div class="progress"><i id="quizbar"></i></div>
+      <div class="quizbox">
+        <div class="bigword" id="qword"></div>
+        <div class="pinyin" id="qpinyin"></div>
+        <div id="choices"></div>
+        <div class="feedback" id="qfeedback"></div>
+        <div class="small-note" id="restartnote"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GIÁO VIÊN & LỚP HỌC -->
+  <section id="teacher" class="panel">
+    <div class="card">
+      <span class="pill">KHU VỰC GIÁO VIÊN</span>
+      <h2>👩‍🏫 Nhật ký &amp; Quản lý lớp học</h2>
+      <p class="muted">Hiện tại dữ liệu đang lưu cục bộ trên thiết bị này. Khi kết nối Supabase ở bước tiếp theo, khu vực này sẽ hỗ trợ tài khoản giáo viên riêng, lớp 10–30 học sinh, giao bài tập và chấm/nhận xét bài luyện viết trực tuyến.</p>
+      <div class="row">
+        <button class="btn primary" id="refresh">🔄 Làm mới</button>
+        <button class="btn" id="export">⬇️ Tải báo cáo CSV</button>
+        <button class="btn pink" id="clear">Xóa lịch sử máy này</button>
+      </div>
+      <div id="stats" class="grid" style="margin-top:12px"></div>
+      <div style="overflow:auto;margin-top:10px">
+        <table>
+          <thead>
+            <tr>
+              <th>Học sinh</th>
+              <th>Trạng thái</th>
+              <th>Số lượt làm</th>
+              <th>Lượt hoàn thành</th>
+              <th>Lần học gần nhất</th>
+            </tr>
+          </thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+      <div class="cloud-box">
+        <b>Sẵn sàng kết nối Supabase cho Master 中文:</b><br>
+        • Tài khoản riêng cho giáo viên &amp; 10–30 học sinh.<br>
+        • Giáo viên thêm/sửa/xóa từ vựng, tạo bài học, giao bài tập, xem bài luyện viết và chấm điểm/nhận xét.<br>
+        • Học sinh đăng nhập bằng tài khoản riêng, nộp bài &amp; bài viết, xem điểm và lời nhận xét.
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FLASHCARD -->
+  <section id="flash" class="panel">
+    <div class="card">
+      <span class="pill">ÔN TẬP THÔNG MINH</span>
+      <h2>🃏 Flashcard nhớ lâu</h2>
+      <p class="muted">Chạm vào thẻ để lật xem nghĩa, cách dùng và ví dụ. Chọn mức độ ghi nhớ để hệ thống hẹn lịch ôn lại.</p>
+      <div class="row between">
+        <span class="pill" id="flashCount">Thẻ 1</span>
+        <span class="pill" id="dueCount">Đến hạn: 0</span>
+      </div>
+      <div class="flash-face" id="flashCard" role="button" tabindex="0" aria-label="Chạm để lật flashcard">
+        <div>
+          <div class="han" id="flashHan">新</div>
+          <div class="pinyin" id="flashPy">xīn</div>
+          <div class="answer" id="flashAnswer">Chạm để xem nghĩa</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="flashPrev">← Trước</button>
+        <button class="btn primary" id="flashFlip">Lật thẻ</button>
+        <button class="btn" id="flashNext">Tiếp →</button>
+      </div>
+      <h3>Mức độ ghi nhớ từ này:</h3>
+      <div class="row">
+        <button class="btn pink" id="againBtn">😵 Chưa nhớ</button>
+        <button class="btn yellow" id="hardBtn">🤔 Khó</button>
+        <button class="btn mint" id="easyBtn">🌟 Dễ nhớ</button>
+      </div>
+      <p class="small-note" id="flashFeedback">Chọn mức độ sau khi lật thẻ nhé.</p>
+    </div>
+  </section>
+
+  <!-- 7. TẬP VIẾT -->
+  <section id="write" class="panel">
+    <div class="card">
+      <span class="pill">LUYỆN NÉT CHỮ HÁN</span>
+      <h2>✍️ Tập viết chữ Hán bằng ngón tay</h2>
+      <p class="muted">Chọn chữ cần luyện, bật/tắt chữ mờ làm mẫu rồi dùng ngón tay viết lên khung. Bạn có thể lưu ảnh bài viết để gửi cho giáo viên xem hoặc chấm điểm.</p>
+      <div class="row">
+        <select id="writeSelect" style="flex:1;min-width:200px"></select>
+        <button class="btn" id="showGuide">Hiện / ẩn mẫu</button>
+      </div>
+      <div class="canvas-wrap"><canvas id="writeCanvas"></canvas></div>
+      <div class="row">
+        <button class="btn" id="clearCanvas">🧽 Xóa bảng</button>
+        <button class="btn primary" id="saveWriting">📸 Lưu bài viết (PNG)</button>
+      </div>
+      <div class="small-note" id="writeStatus">Mẹo: viết từ trên xuống dưới, từ trái sang phải, giữ nét cân đối.</div>
+    </div>
+  </section>
+
+  <!-- 8. THÀNH TÍCH -->
+  <section id="achieve" class="panel">
+    <div class="card">
+      <span class="pill">HUY HIỆU HỌC TẬP</span>
+      <h2>🏆 Thành tích của bạn</h2>
+      <p class="muted">Huy hiệu mở khóa tự động dựa trên quá trình luyện từ, flashcard, tập viết và kiểm tra.</p>
+      <div class="grid" id="achievementGrid"></div>
+    </div>
+  </section>
+
+  <!-- 9. LỘ TRÌNH -->
+  <section id="path" class="panel">
+    <div class="card">
+      <span class="pill">KẾ HOẠCH HỌC TẬP</span>
+      <h2>🗺️ Lộ trình học cá nhân</h2>
+      <p class="muted">Đánh dấu từng chặng đã hoàn thành để theo dõi nhịp học mỗi ngày.</p>
+      <div class="progress"><i id="pathBar"></i></div>
+      <h3 id="pathSummary">0/5 chặng đã hoàn thành</h3>
+      <div id="pathList"></div>
+      <div class="buddy-note">💡 <b>Master 中文:</b> Đều đặn mỗi ngày một chút sẽ giúp bạn nhớ chữ Phồn thể và phản xạ tự nhiên hơn nhiều!</div>
+    </div>
+  </section>
+
+  <!-- 10. HỘI THOẠI -->
+  <section id="chatshin" class="panel">
+    <div class="card">
+      <span class="pill">HỘI THOẠI TƯƠNG TÁC</span>
+      <h2>💬 Luyện đối thoại ngắn</h2>
+      <div class="buddy-note" id="shinLine" style="font-size:20px;font-weight:800"></div>
+      <div class="muted" id="shinTranslation"></div>
+      <button class="btn" id="shinHear" style="margin-top:8px">🔊 Nghe câu hỏi</button>
+      <div class="row">
+        <input id="shinReply" placeholder="Nhập câu trả lời bằng tiếng Trung…" style="flex:1">
+        <button class="btn primary" id="shinSend">Gửi</button>
+      </div>
+      <div id="shinFeedback" class="feedback"></div>
+      <button class="btn mint" id="shinNext">Câu tiếp theo →</button>
+      <p class="small-note">Gợi ý: thử gõ câu trả lời tiếng Trung ngắn gọn như 我叫小美。 hoặc 我是臺灣人。</p>
+    </div>
+  </section>
+</main>
+
+<div class="lofi-dock">
+  <button id="lofiToggle" type="button">▶ Lo-fi</button>
+  <div style="flex:1;min-width:0">
+    <b>🎧 Nhạc nền học tập</b><br>
+    <small id="lofiStatus">Chạm phát để nghe · cần file lofi.mp3</small>
+  </div>
+  <label class="small-note" for="lofiVolume">Âm lượng</label>
+  <input id="lofiVolume" type="range" min="0" max="100" value="18">
+</div>
+
+<audio id="lofiAudio" src="lofi.mp3" loop preload="none"></audio>
+
+<footer>Master 中文 · Học tiếng Trung Phồn thể hiệu quả và vui vẻ mỗi ngày ⭐</footer>
+
+<script>
+// Mỗi từ gồm: [Chữ Phồn thể, Pinyin, Nghĩa tiếng Việt, Biểu tượng minh họa, Cách dùng, Ví dụ (Phồn thể · Pinyin · Dịch)]
+const words = [
+  ['新','xīn','mới','🆕','Dùng làm tính từ đứng trước danh từ chỉ người, vật hoặc sự việc mới.','新同學很可愛。(Xīn tóngxué hěn kě’ài.) — Bạn học mới rất đáng yêu.'],
+  ['同學','tóngxué','bạn học','🎒','Chỉ người học cùng lớp hoặc cùng trường với nhau.','他是我的新同學。(Tā shì wǒ de xīn tóngxué.) — Anh ấy là bạn học mới của tôi.'],
+  ['她','tā','cô ấy; cô ta','👧','Đại từ nhân xưng ngôi thứ ba số ít dùng cho nữ.','她很漂亮。(Tā hěn piàoliang.) — Cô ấy rất xinh đẹp.'],
+  ['誰','shéi','ai','❓','Đại từ nghi vấn hỏi về người, có thể đứng ở vị trí chủ ngữ hoặc tân ngữ.','她是誰？(Tā shì shéi?) — Cô ấy là ai?'],
+  ['叫','jiào','được gọi là; tên là','🏷️','Thường dùng khi giới thiệu tên riêng hoặc biệt danh.','我叫安安。(Wǒ jiào Ān’ān.) — Mình tên là An An.'],
+  ['姓','xìng','mang họ','🪪','Dùng để hỏi hoặc nói về họ của một người (thường đi với họ đơn/kép).','你姓什麼？(Nǐ xìng shénme?) — Bạn họ gì?'],
+  ['很','hěn','rất','⭐','Phó từ chỉ mức độ đứng trước tính từ; trong câu khẳng định thường có vai trò liên kết vị ngữ tính từ.','她很可愛。(Tā hěn kě’ài.) — Cô ấy rất đáng yêu.'],
+  ['可愛','kě’ài','đáng yêu; dễ thương','🧸','Tính từ khen người, vật hoặc hành động dễ thương, gây thiện cảm.','這隻小狗很可愛。(Zhè zhī xiǎogǒu hěn kě’ài.) — Chú chó nhỏ này rất đáng yêu.'],
+  ['哪','nǎ / něi','nào','🧭','Từ để hỏi dùng để lựa chọn trong một nhóm; trước lượng từ/từ chỉ đơn vị ở Đài Loan thường đọc là něi.','你是哪國人？(Nǐ shì nǎ guó rén?) — Bạn là người nước nào?'],
+  ['國','guó','quốc gia; nước','🌍','Chỉ đất nước, quốc gia; thường kết hợp tạo từ như 臺灣, 國家, 國語.','我喜歡去臺灣。(Wǒ xǐhuan qù Táiwān.) — Mình thích đi Đài Loan.'],
+  ['妳','nǐ','bạn (nữ)','🌸','Dạng chữ viết riêng dùng để chỉ người nghe là nữ (trong khẩu ngữ vẫn đọc là nǐ).','妳知道嗎？(Nǐ zhīdào ma?) — Bạn có biết không?'],
+  ['知道','zhīdào','biết','💡','Động từ chỉ việc nắm được thông tin, sự việc hoặc câu trả lời.','我知道了。(Wǒ zhīdào le.) — Mình biết rồi.'],
+  ['嗎','ma','trợ từ câu hỏi Có/Không','❔','Đặt ở cuối câu trần thuật để biến câu đó thành câu hỏi nghi vấn Có/Không.','你喜歡中文嗎？(Nǐ xǐhuan Zhōngwén ma?) — Bạn có thích tiếng Trung không?'],
+  ['漂亮','piàoliang','xinh đẹp','🌺','Tính từ khen vẻ bề ngoài đẹp, thanh tú của người hoặc cảnh vật.','她很漂亮。(Tā hěn piàoliang.) — Cô ấy rất xinh đẹp.']
+];
+
+const countries = [
+  ['日本','Rìběn','Nhật Bản'],
+  ['臺灣','Táiwān','Đài Loan'],
+  ['中國','Zhōngguó','Trung Quốc'],
+  ['美國','Měiguó','Mỹ'],
+  ['英國','Yīngguó','Anh']
+];
+
+let idx = 0, showMeaning = true, qidx = 0, attempts = 0, completed = 0, wrong = false;
+const $ = id => document.getElementById(id);
+
+// Nhạc nền Lo-fi: chỉ phát khi người học bấm nút (phù hợp chính sách âm thanh trên iPhone)
+const lofi = $('lofiAudio');
+let lofiPlaying = false, lofiVolume = 0.18;
+$('lofiVolume').oninput = e => {
+  lofiVolume = Number(e.target.value) / 100;
+  lofi.volume = lofiVolume;
+};
+$('lofiToggle').onclick = async () => {
+  if (!lofiPlaying) {
+    try {
+      lofi.volume = lofiVolume;
+      await lofi.play();
+      lofiPlaying = true;
+      $('lofiToggle').textContent = 'Ⅱ Tạm dừng';
+      $('lofiStatus').textContent = 'Đang phát nhạc nền';
+    } catch (e) {
+      $('lofiStatus').textContent = 'Chưa có file lofi.mp3 cùng thư mục hoặc trình duyệt chặn phát.';
+    }
+  } else {
+    lofi.pause();
+    lofiPlaying = false;
+    $('lofiToggle').textContent = '▶ Lo-fi';
+    $('lofiStatus').textContent = 'Đã tạm dừng';
+  }
+};
+function duckLofi() {
+  if (lofiPlaying) {
+    lofi.volume = Math.max(0.04, lofiVolume * 0.22);
+    speechSynthesis.onend = () => { lofi.volume = lofiVolume; };
+  }
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('Thiết bị chưa hỗ trợ đọc tự động.');
+    return;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-TW';
+  u.rate = 0.82;
+  u.onstart = duckLofi;
+  u.onend = () => { if (lofiPlaying) lofi.volume = lofiVolume; };
+  speechSynthesis.speak(u);
+}
+
+function renderWord() {
+  const w = words[idx];
+  $('illust').textContent = w[3];
+  $('han').textContent = w[0];
+  $('py').textContent = w[1];
+  $('vi').textContent = showMeaning ? w[2] : 'Nghĩa đã được che 🙈';
+  $('metaBox').innerHTML = showMeaning
+    ? `<div><b>Cách dùng:</b> ${w[4]}</div><div><b>Ví dụ:</b> ${w[5]}</div>`
+    : `<div><b>Cách dùng &amp; ví dụ:</b> Đang tạm ẩn — bấm <i>Che / hiện nghĩa</i> để xem lại.</div>`;
+  $('counter').textContent = `${idx + 1}/${words.length}`;
+  $('learnbar').style.width = ((idx + 1) / words.length * 100) + '%';
+}
+
+$('prev').onclick = () => { idx = (idx + words.length - 1) % words.length; renderWord(); };
+$('next').onclick = () => { idx = (idx + 1) % words.length; renderWord(); };
+$('speak').onclick = () => speak(words[idx][0]);
+$('flip').onclick = () => { showMeaning = !showMeaning; renderWord(); };
+
+$('wordgrid').innerHTML = words.map((w, i) => `
+  <div class="word">
+    <div class="row between"><span class="han">${w[0]}</span><span style="font-size:22px">${w[3]}</span></div>
+    <b>${w[1]}</b>
+    <small>${w[2]}</small>
+    <small><b>Ví dụ:</b> ${w[5]}</small>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" onclick="speak('${w[0]}')">🔊 Nghe</button>
+      <button class="btn" onclick="idx=${i};showMeaning=true;renderWord();document.querySelector('[data-tab=learn]').click()">Học từ này</button>
+    </div>
+  </div>
+`).join('');
+
+$('readgrid').innerHTML =
+  words.map(w => `<div class="word"><div class="han">${w[0]}</div><small>${w[1]} · ${w[2]}</small><button class="btn primary" style="margin-top:8px" onclick="speak('${w[0]}')">🔊 Đọc từ</button></div>`).join('') +
+  countries.map(w => `<div class="word"><div class="han">${w[0]}</div><small>${w[1]} · ${w[2]}</small><button class="btn primary" style="margin-top:8px" onclick="speak('${w[0]}')">🔊 Đọc</button></div>`).join('');
+
+const dialogs = [
+  ['他是誰？','Tā shì shéi?','Anh ấy là ai？','他是新同學。'],
+  ['妳知道嗎？','Nǐ zhīdào ma?','Bạn có biết không？','我知道。'],
+  ['你是哪國人？','Nǐ shì nǎ guó rén?','Bạn là người nước nào？','我是臺灣人。'],
+  ['她很漂亮。','Tā hěn piàoliang.','Cô ấy rất xinh đẹp。','她很可愛。']
+];
+let di = 0;
+function dialog() {
+  const d = dialogs[di];
+  $('promptzh').textContent = d[0];
+  $('promptpy').textContent = d[1];
+  $('promptvi').textContent = d[2];
+  $('model').textContent = '';
+}
+dialog();
+$('promptSpeak').onclick = () => speak(dialogs[di][0]);
+$('nextprompt').onclick = () => { di = (di + 1) % dialogs.length; dialog(); $('speechout').textContent = ''; };
+$('showmodel').onclick = () => { $('model').textContent = 'Câu trả lời mẫu: ' + dialogs[di][3]; speak(dialogs[di][3]); };
+
+let recognition;
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+$('mic').onclick = () => {
+  if (!SpeechRecognition) {
+    $('speechout').textContent = 'Trình duyệt trên thiết bị này chưa hỗ trợ nhận dạng giọng nói trực tiếp.';
+    return;
+  }
+  recognition = new SpeechRecognition();
+  recognition.lang = 'zh-TW';
+  recognition.interimResults = false;
+  recognition.onresult = e => { $('speechout').textContent = 'Bạn vừa nói: ' + e.results[0][0].transcript; };
+  recognition.onerror = () => { $('speechout').textContent = 'Chưa nghe rõ, bạn thử nói lại nhé!'; };
+  recognition.start();
+  $('speechout').textContent = 'Đang nghe… hãy nói tiếng Trung nhé.';
+};
+
+function shuffled(a) { return [...a].sort(() => Math.random() - 0.5); }
+function startQuiz() { qidx = 0; attempts++; wrong = false; $('restartnote').textContent = ''; renderQuestion(); }
+function renderQuestion() {
+  const w = words[qidx];
+  $('qword').textContent = w[0];
+  $('qpinyin').textContent = w[1];
+  $('qcount').textContent = `Câu ${qidx + 1}/${words.length}`;
+  $('quizbar').style.width = (qidx / words.length * 100) + '%';
+  $('qfeedback').textContent = '';
+  const opts = shuffled([w[2], ...shuffled(words.filter(x => x !== w)).slice(0, 3).map(x => x[2])]);
+  $('choices').innerHTML = opts.map(o => `<button class="choice">${o}</button>`).join('');
+  [...$('choices').children].forEach(b => { b.onclick = () => answer(b.textContent, w[2]); });
+}
+function answer(selected, correct) {
+  if (selected !== correct) {
+    $('qfeedback').textContent = '🙈 Chưa đúng! Mình quay lại từ đầu nhé!';
+    $('qfeedback').style.color = '#d75b86';
+    $('restartnote').textContent = `Bạn đã làm ${qidx + 1} câu. Lượt này chưa được ghi nhận hoàn thành; bắt đầu lại từ câu 1…`;
+    saveAttempt(false);
+    setTimeout(() => startQuiz(), 1200);
+    return;
+  }
+  $('qfeedback').textContent = '🎉 Chính xác!';
+  $('qfeedback').style.color = '#1e8e6a';
+  qidx++;
+  if (qidx === words.length) {
+    completed++;
+    $('quizbar').style.width = '100%';
+    $('qcount').textContent = `Hoàn thành ${words.length}/${words.length}`;
+    $('qword').textContent = '太棒了！🌟';
+    $('qpinyin').textContent = 'Tài bàng le!';
+    $('choices').innerHTML = '<p>Bạn đã hoàn thành toàn bộ bài kiểm tra không sai câu nào!</p><button class="btn primary" onclick="startQuiz()">Ôn lại từ đầu</button>';
+    saveAttempt(true);
+  } else {
+    setTimeout(renderQuestion, 600);
+  }
+}
+
+function getRecords() {
+  try { return JSON.parse(localStorage.getItem('chineseStudyRecords') || '{}'); }
+  catch (e) { return {}; }
+}
+function saveAttempt(ok) {
+  const name = $('student').value.trim() || 'Học sinh';
+  const r = getRecords();
+  if (!r[name]) r[name] = { attempts: 0, completed: 0, last: '', status: 'Chưa hoàn thành' };
+  r[name].attempts++;
+  if (ok) r[name].completed++;
+  r[name].last = new Date().toLocaleString('vi-VN');
+  r[name].status = ok ? 'Đã hoàn thành lượt không sai' : 'Đang ôn tập';
+  localStorage.setItem('chineseStudyRecords', JSON.stringify(r));
+  renderTeacher();
+}
+function renderTeacher() {
+  const r = getRecords(), names = Object.keys(r);
+  $('stats').innerHTML = `
+    <div class="word"><h2>${names.length}</h2><small>Học sinh có dữ liệu trên máy</small></div>
+    <div class="word"><h2>${names.reduce((a, n) => a + r[n].attempts, 0)}</h2><small>Tổng lượt làm</small></div>
+    <div class="word"><h2>${names.reduce((a, n) => a + r[n].completed, 0)}</h2><small>Lượt hoàn thành sạch lỗi</small></div>
+  `;
+  $('records').innerHTML = names.length
+    ? names.map(n => `<tr><td>${n}</td><td>${r[n].status}</td><td>${r[n].attempts}</td><td>${r[n].completed}</td><td>${r[n].last}</td></tr>`).join('')
+    : '<tr><td colspan="5">Chưa có dữ liệu. Hãy hoàn thành một lượt kiểm tra nhé!</td></tr>';
+}
+
+document.querySelectorAll('nav button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    $(b.dataset.tab).classList.add('active');
+    if (b.dataset.tab === 'teacher') renderTeacher();
+    if (b.dataset.tab === 'write') setupCanvas();
+  };
+});
+
+$('refresh').onclick = renderTeacher;
+$('clear').onclick = () => {
+  if (confirm('Xóa toàn bộ lịch sử lưu trên thiết bị này?')) {
+    localStorage.removeItem('chineseStudyRecords');
+    renderTeacher();
+  }
+};
+$('export').onclick = () => {
+  const r = getRecords();
+  const rows = [['Học sinh','Trạng thái','Số lượt làm','Lượt hoàn thành','Lần gần nhất'], ...Object.entries(r).map(([n, v]) => [n, v.status, v.attempts, v.completed, v.last])];
+  const csv = rows.map(row => row.map(x => '"' + String(x).replaceAll('"', '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'master-zhongwen-bao-cao.csv';
+  a.click();
+};
+
+renderWord();
+startQuiz();
+renderTeacher();
+
+// ===== FLASHCARD =====
+const flashState = (() => {
+  try { return JSON.parse(localStorage.getItem('shinFlash') || '{}'); }
+  catch (e) { return {}; }
+})();
+let flashIndex = 0, flashRevealed = false;
+function saveFlash() { localStorage.setItem('shinFlash', JSON.stringify(flashState)); }
+function dueWords() {
+  const now = Date.now();
+  return words.filter(w => !flashState[w[0]] || !flashState[w[0]].due || flashState[w[0]].due <= now);
+}
+function renderFlash() {
+  const w = words[flashIndex];
+  $('flashHan').textContent = w[0];
+  $('flashPy').textContent = w[1];
+  $('flashAnswer').innerHTML = flashRevealed
+    ? `<div><b>Nghĩa:</b> ${w[2]}</div><div><b>Cách dùng:</b> ${w[4]}</div><div><b>Ví dụ:</b> ${w[5]}</div>`
+    : 'Chạm để xem nghĩa, cách dùng và ví dụ';
+  $('flashCount').textContent = `Thẻ ${flashIndex + 1}/${words.length}`;
+  $('dueCount').textContent = `Đến hạn: ${dueWords().length}`;
+}
+function flipFlash() { flashRevealed = !flashRevealed; renderFlash(); }
+$('flashCard').onclick = flipFlash;
+$('flashFlip').onclick = flipFlash;
+$('flashCard').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipFlash(); } };
+$('flashPrev').onclick = () => { flashIndex = (flashIndex + words.length - 1) % words.length; flashRevealed = false; renderFlash(); };
+$('flashNext').onclick = () => { flashIndex = (flashIndex + 1) % words.length; flashRevealed = false; renderFlash(); };
+function rateFlash(level) {
+  const w = words[flashIndex];
+  const days = level === 'again' ? 0 : level === 'hard' ? 1 : 3;
+  flashState[w[0]] = { due: Date.now() + days * 86400000, level, seen: (flashState[w[0]]?.seen || 0) + 1 };
+  saveFlash();
+  flashRevealed = false;
+  $('flashFeedback').textContent = level === 'again' ? 'Đã đánh dấu ôn lại sớm.' : level === 'hard' ? 'Đã hẹn ôn lại ngày mai.' : 'Tuyệt vời! Hẹn ôn lại sau 3 ngày.';
+  flashIndex = (flashIndex + 1) % words.length;
+  renderFlash();
+  updateAchievements();
+}
+$('againBtn').onclick = () => rateFlash('again');
+$('hardBtn').onclick = () => rateFlash('hard');
+$('easyBtn').onclick = () => rateFlash('easy');
+renderFlash();
+
+// ===== TẬP VIẾT BẰNG CẢM ỨNG / CHUỘT =====
+const wc = $('writeCanvas'), ctx = wc.getContext('2d');
+let drawing = false, guideVisible = true;
+function setupCanvas() {
+  const rect = wc.getBoundingClientRect();
+  const widthPx = Math.max(240, Math.round(rect.width || 320));
+  const dpr = window.devicePixelRatio || 1;
+  wc.width = Math.round(widthPx * dpr);
+  wc.height = Math.round(280 * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#362f45';
+  drawGuide();
+}
+function drawGuide() {
+  const dpr = window.devicePixelRatio || 1;
+  const cssW = wc.width / dpr;
+  const cssH = wc.height / dpr;
+  ctx.clearRect(0, 0, cssW, cssH);
+  if (guideVisible) {
+    ctx.save();
+    ctx.font = '165px "PingFang TC","Noto Sans TC",serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ece5f5';
+    ctx.fillText($('writeSelect').value || '新', cssW / 2, cssH / 2);
+    ctx.restore();
+  }
+}
+function pos(e) {
+  const r = wc.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+wc.addEventListener('pointerdown', e => {
+  drawing = true;
+  wc.setPointerCapture(e.pointerId);
+  const p = pos(e);
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+});
+wc.addEventListener('pointermove', e => {
+  if (!drawing) return;
+  const p = pos(e);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+});
+['pointerup','pointercancel','pointerleave'].forEach(ev => wc.addEventListener(ev, () => { drawing = false; }));
+
+$('writeSelect').innerHTML = words.map(w => `<option value="${w[0]}">${w[0]} · ${w[1]} · ${w[2]}</option>`).join('');
+$('writeSelect').onchange = () => { guideVisible = true; setupCanvas(); };
+$('showGuide').onclick = () => { guideVisible = !guideVisible; setupCanvas(); };
+$('clearCanvas').onclick = () => setupCanvas();
+$('saveWriting').onclick = () => {
+  const a = document.createElement('a');
+  a.download = 'master-zhongwen-tap-viet-' + $('writeSelect').value + '.png';
+  a.href = wc.toDataURL('image/png');
+  a.click();
+  const data = getAchievementData();
+  data.writing = (data.writing || 0) + 1;
+  localStorage.setItem('shinAchievements', JSON.stringify(data));
+  $('writeStatus').textContent = 'Đã tải ảnh bài viết về thiết bị của bạn.';
+  renderAchievements();
+};
+window.addEventListener('resize', setupCanvas);
+setupCanvas();
+
+// ===== THÀNH TÍCH =====
+function getAchievementData() {
+  try { return JSON.parse(localStorage.getItem('shinAchievements') || '{}'); }
+  catch (e) { return {}; }
+}
+function updateAchievements() {
+  const a = getAchievementData();
+  a.flash = Object.keys(flashState).length;
+  a.quiz = Number(a.quiz || 0);
+  a.writing = Number(a.writing || 0);
+  localStorage.setItem('shinAchievements', JSON.stringify(a));
+  renderAchievements();
+}
+function renderAchievements() {
+  const a = getAchievementData();
+  const items = [
+    ['🌱','Khởi đầu vững chắc','Mở Master 中文 và bắt đầu học từ mới',true],
+    ['🃏','Nhà sưu tầm flashcard','Đã ôn ít nhất 5 từ trên flashcard',(a.flash || 0) >= 5],
+    ['✍️','Nét chữ chăm chỉ','Lưu ít nhất một bài tập viết',(a.writing || 0) >= 1],
+    ['🏆','Chinh phục bài kiểm tra','Hoàn thành một lượt kiểm tra không sai câu nào',(a.quiz || 0) >= 1],
+    ['🔥','Kiên trì mỗi ngày','Ôn tập từ vựng đều đặn',(a.flash || 0) >= 10]
+  ];
+  $('achievementGrid').innerHTML = items.map(x => `
+    <div class="word">
+      <div style="font-size:30px">${x[0]}</div>
+      <b>${x[1]}</b>
+      <small>${x[2]}</small>
+      <span class="pill" style="margin-top:8px">${x[3] ? 'Đã mở khóa' : 'Chưa mở khóa'}</span>
+    </div>
+  `).join('');
+}
+renderAchievements();
+
+// ===== LỘ TRÌNH HỌC =====
+const pathSteps = [
+  'Làm quen 14 từ vựng Phồn thể Bài 1',
+  'Nghe file bài học và luyện đọc từng từ',
+  'Ôn tập ghi nhớ bằng flashcard',
+  'Luyện phản xạ và hội thoại làm quen',
+  'Hoàn thành bài kiểm tra ghi nhớ'
+];
+function getPath() {
+  try { return JSON.parse(localStorage.getItem('shinPath') || '[]'); }
+  catch (e) { return []; }
+}
+function renderPath() {
+  const done = getPath();
+  $('pathList').innerHTML = pathSteps.map((s, i) => `
+    <label class="word" style="display:flex;gap:10px;align-items:center;margin:8px 0">
+      <input type="checkbox" data-step="${i}" ${done.includes(i) ? 'checked' : ''} style="width:auto;margin:0">
+      <span>${s}</span>
+    </label>
+  `).join('');
+  $('pathSummary').textContent = `${done.length}/${pathSteps.length} chặng đã hoàn thành`;
+  $('pathBar').style.width = (done.length / pathSteps.length * 100) + '%';
+  $('pathList').querySelectorAll('input').forEach(c => {
+    c.onchange = () => {
+      let d = getPath();
+      d = c.checked ? [...new Set([...d, Number(c.dataset.step)])] : d.filter(x => x !== Number(c.dataset.step));
+      localStorage.setItem('shinPath', JSON.stringify(d));
+      renderPath();
+    };
+  });
+}
+renderPath();
+
+// ===== HỘI THOẠI =====
+const shinChats = [
+  ['你好！你叫什麼名字？','Xin chào! Bạn tên là gì?',['我叫小美。','我叫安安。'],'太棒了！你說得很好！🌟'],
+  ['你是哪國人？','Bạn là người nước nào?',['我是臺灣人。','我是越南人。'],'厲害！繼續加油！🎉'],
+  ['你喜歡中文嗎？','Bạn có thích tiếng Trung không?',['我喜歡中文。','我很喜歡中文。'],'很好！每天學一點點！❤️'],
+  ['她很漂亮，對嗎？','Cô ấy rất xinh đẹp, đúng không?',['對，她很漂亮。','對。'],'答得好！做得非常棒！👍']
+];
+let shinChatIndex = 0;
+function renderShinChat() {
+  const c = shinChats[shinChatIndex];
+  $('shinLine').textContent = c[0];
+  $('shinTranslation').textContent = c[1];
+  $('shinReply').value = '';
+  $('shinFeedback').textContent = '';
+}
+$('shinHear').onclick = () => speak(shinChats[shinChatIndex][0]);
+$('shinNext').onclick = () => { shinChatIndex = (shinChatIndex + 1) % shinChats.length; renderShinChat(); };
+$('shinSend').onclick = () => {
+  const val = $('shinReply').value.trim();
+  if (!val) {
+    $('shinFeedback').textContent = 'Nhập câu trả lời trước nhé!';
+    return;
+  }
+  const c = shinChats[shinChatIndex];
+  const ok = c[2].some(x => val === x || val.includes(x.slice(0, 2)));
+  $('shinFeedback').textContent = ok ? c[3] : 'Chưa khớp mẫu lắm — bạn thử trả lời theo gợi ý nhé: ' + c[2][0];
+  if (ok) speak('太棒了！你說得很好！');
+  updateAchievements();
+};
+renderShinChat();
+
+// Kết nối thành tích với bài kiểm tra
+const originalSaveAttempt = saveAttempt;
+saveAttempt = function(ok) {
+  originalSaveAttempt(ok);
+  if (ok) {
+    const a = getAchievementData();
+    a.quiz = (a.quiz || 0) + 1;
+    localStorage.setItem('shinAchievements', JSON.stringify(a));
+    renderAchievements();
+  }
+};
+</script>
+</body>
+</html>
