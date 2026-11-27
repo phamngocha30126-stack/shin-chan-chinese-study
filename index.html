@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f4">
+<title>Shin-chan Chinese Study</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+ background:#fff8f5;color:#51464a;
+}
+header{
+ padding:25px 20px 30px;
+ background:linear-gradient(135deg,#ffdce8,#e6e9ff);
+ border-radius:0 0 30px 30px;
+}
+.logo{font-size:13px;font-weight:bold;color:#a45d78}
+h1{font-size:25px;margin:12px 0 5px}
+.sub{font-size:14px;color:#806b76}
+.container{padding:18px;max-width:760px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat,.panel{
+ background:white;border-radius:20px;padding:17px;
+ box-shadow:0 4px 15px #eacbd344;
+}
+.stat strong{display:block;font-size:25px;color:#d7799c}
+.stat span{font-size:12px;color:#8e7d84}
+.section-title{font-size:18px;margin:24px 0 12px}
+.lesson{
+ display:flex;align-items:center;justify-content:space-between;
+ background:white;border-radius:17px;padding:16px;
+ margin-bottom:10px;border:1px solid #f6e8eb;
+}
+.lesson small{display:block;color:#9a858d;margin-top:5px}
+button{
+ border:0;border-radius:14px;padding:12px 16px;
+ background:#ed9fba;color:white;font-weight:bold;
+ font-size:14px;cursor:pointer;
+}
+.secondary{background:#e8e8fb;color:#7772a4}
+input{
+ width:100%;padding:13px;margin:6px 0 12px;
+ border:1px solid #f0dce4;border-radius:12px;
+ font-size:16px;background:#fffafb;
+}
+label{font-size:13px;color:#816d76}
+nav{
+ position:sticky;bottom:0;background:white;
+ display:flex;justify-content:space-around;
+ padding:12px 4px calc(12px + env(safe-area-inset-bottom));
+ box-shadow:0 -4px 15px #eacbd333;
+}
+nav button{background:transparent;color:#917b85;padding:8px;font-size:12px}
+nav button.active{color:#d7799c;background:#fff0f5}
+.page{display:none}
+.page.active{display:block}
+.word{
+ padding:13px 4px;border-bottom:1px solid #f5e8ec;
+ display:flex;justify-content:space-between;gap:10px;
+}
+.word b{font-size:19px}
+.word small{display:block;color:#98858c;margin-top:4px}
+.empty{text-align:center;padding:24px;color:#a18e96}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🌸 SHIN-CHAN CHINESE STUDY</div>
+ <h1>你好! Chào bạn 💗</h1>
+ <div class="sub">Mỗi ngày học một chút, tiến bộ thật nhiều!</div>
+</header>
+
+<main class="container">
+
+<section id="home" class="page active">
+ <div class="stats">
+  <div class="stat"><strong id="totalWords">0</strong><span>📚 Tổng từ vựng</span></div>
+  <div class="stat"><strong id="totalLessons">0</strong><span>🌷 Bài học</span></div>
+  <div class="stat"><strong id="streak">0</strong><span>🔥 Chuỗi đúng</span></div>
+  <div class="stat"><strong id="bestScore">0</strong><span>🏆 Điểm cao nhất</span></div>
+ </div>
+
+ <h2 class="section-title">🌸 Góc học tập</h2>
+ <div class="panel">
+  <h3>Hôm nay mình học nhé!</h3>
+  <p class="sub">Thêm từ vựng của bạn để bắt đầu.</p>
+  <button onclick="showPage('words')">+ Thêm từ vựng</button>
+  <button class="secondary" onclick="showPage('exam')">Luyện thi 🎲</button>
+ </div>
+
+ <h2 class="section-title">📖 Bài học của bạn</h2>
+ <div id="homeLessons"></div>
+</section>
+
+<section id="words" class="page">
+ <h2 class="section-title">📚 Kho từ vựng</h2>
+ <div class="panel">
+  <label>Tên bài học</label>
+  <input id="lessonName" placeholder="Ví dụ: Bài 1">
+  <label>Chữ Hán</label>
+  <input id="hanzi" placeholder="你好">
+  <label>Pinyin</label>
+  <input id="pinyin" placeholder="nǐ hǎo">
+  <label>Nghĩa tiếng Việt</label>
+  <input id="meaning" placeholder="Xin chào">
+  <button onclick="addWord()">Lưu từ vựng 💗</button>
+ </div>
+ <h3 class="section-title">Danh sách từ đã thêm</h3>
+ <div class="panel" id="wordList"></div>
+</section>
+
+<section id="exam" class="page">
+ <h2 class="section-title">🎲 Luyện thi</h2>
+ <div class="panel">
+  <p>Chọn nghĩa đúng của chữ Hán nhé!</p>
+  <div id="quizArea" class="empty">Hãy thêm ít nhất 2 từ để bắt đầu.</div>
+  <button onclick="startQuiz()">Bắt đầu kiểm tra</button>
+  <p id="quizScore"></p>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <h2 class="section-title">🌷 Thành tích</h2>
+ <div class="panel">
+  <p>Tổng số từ: <b id="profileWords">0</b></p>
+  <p>Điểm cao nhất: <b id="profileBest">0</b></p>
+  <h3>Từ vựng thường sai</h3>
+  <div id="wrongList" class="empty">Chưa có dữ liệu.</div>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">🏠<br>Trang chủ</button>
+ <button onclick="showPage('words',this)">📚<br>Từ vựng</button>
+ <button onclick="showPage('exam',this)">🎲<br>Luyện thi</button>
+ <button onclick="showPage('profile',this)">🌷<br>Cá nhân</button>
+</nav>
+
+<script>
+let words=JSON.parse(localStorage.getItem('shinWords')||'[]');
+let streak=Number(localStorage.getItem('shinStreak')||0);
+let best=Number(localStorage.getItem('shinBest')||0);
+let wrong=JSON.parse(localStorage.getItem('shinWrong')||'{}');
+let score=0,current=null,choices=[];
+
+function save(){
+ localStorage.setItem('shinWords',JSON.stringify(words));
+ localStorage.setItem('shinStreak',streak);
+ localStorage.setItem('shinBest',best);
+ localStorage.setItem('shinWrong',JSON.stringify(wrong));
+ render();
+}
+
+function escapeHTML(v){
+ return String(v).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+function addWord(){
+ let lesson=document.getElementById('lessonName').value.trim();
+ let hanzi=document.getElementById('hanzi').value.trim();
+ let pinyin=document.getElementById('pinyin').value.trim();
+ let meaning=document.getElementById('meaning').value.trim();
+ if(!lesson||!hanzi||!pinyin||!meaning){
+  alert('Bạn hãy điền đầy đủ thông tin nhé!');
+  return;
+ }
+ words.push({lesson,hanzi,pinyin,meaning});
+ save();
+ ['hanzi','pinyin','meaning'].forEach(id=>document.getElementById(id).value='');
+ alert('Đã thêm từ vựng thành công 💗');
+}
+
+function deleteWord(i){
+ if(confirm('Bạn muốn xóa từ này?')){
+  words.splice(i,1);save();
+ }
+}
+
+function render(){
+ let lessons=[...new Set(words.map(w=>w.lesson))];
+ document.getElementById('totalWords').textContent=words.length;
+ document.getElementById('totalLessons').textContent=lessons.length;
+ document.getElementById('streak').textContent=streak;
+ document.getElementById('bestScore').textContent=best;
+ document.getElementById('profileWords').textContent=words.length;
+ document.getElementById('profileBest').textContent=best;
+
+ document.getElementById('wordList').innerHTML=words.length
+ ?words.map((w,i)=>`
+ <div class="word">
+  <div><b>${escapeHTML(w.hanzi)}</b>
+  <small>${escapeHTML(w.pinyin)} · ${escapeHTML(w.meaning)}</small>
+  <small>${escapeHTML(w.lesson)}</small></div>
+  <button class="secondary" onclick="deleteWord(${i})">Xóa</button>
+ </div>`).join('')
+ :'<div class="empty">Chưa có từ vựng nào 🌸</div>';
+
+ document.getElementById('homeLessons').innerHTML=lessons.length
+ ?lessons.map(l=>`<div class="lesson">
+ <div>📖 ${escapeHTML(l)}
+ <small>${words.filter(w=>w.lesson===l).length} từ vựng</small></div>
+ <button onclick="showPage('words')">Mở</button>
+ </div>`).join('')
+ :'<div class="empty">Bạn chưa tạo bài học nào.</div>';
+
+ let wrongItems=Object.entries(wrong).filter(x=>x[1]>0);
+ document.getElementById('wrongList').innerHTML=wrongItems.length
+ ?wrongItems.map(([id,n])=>{
+  let w=words.find(x=>x.hanzi===id);
+  return w?`<p>${escapeHTML(w.hanzi)} – ${escapeHTML(w.meaning)} (${n} lần sai)</p>`:'';
+ }).join('')
+ :'<div class="empty">Chưa có từ sai 🌸</div>';
+}
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('nav button')[
+ ['home','words','exam','profile'].indexOf(id)
+ ].classList.add('active');
+}
+
+function startQuiz(){
+ if(words.length<2){
+  document.getElementById('quizArea').textContent='Cần ít nhất 2 từ vựng nhé!';
+  return;
+ }
+ score=0;
+ nextQuestion();
+}
+
+function nextQuestion(){
+ current=words[Math.floor(Math.random()*words.length)];
+ choices=[current,...words.filter(w=>w!==current)
+ .sort(()=>Math.random()-.5).slice(0,3)];
+ choices.sort(()=>Math.random()-.5);
+
+ document.getElementById('quizArea').innerHTML=`
+ <h2>${escapeHTML(current.hanzi)}</h2>
+ <p>${escapeHTML(current.pinyin)}</p>
+ ${choices.map((w,i)=>`
+ <button class="secondary" style="display:block;width:100%;margin:8px 0"
+ onclick="answer(${i})">${escapeHTML(w.meaning)}</button>`).join('')}
+ <p>Điểm hiện tại: ${score}</p>`;
+}
+
+function answer(i){
+ if(choices[i]===current){
+  score+=10;streak++;
+  if(score>best)best=score;
+  alert('🎉 Chính xác! +10 điểm');
+ }else{
+  streak=0;
+  wrong[current.hanzi]=(wrong[current.hanzi]||0)+1;
+  alert('Chưa đúng rồi! Chuỗi đã về 0. Hãy học lại nhé 💗');
+ }
+ save();
+ document.getElementById('quizScore').textContent='Điểm: '+score;
+ nextQuestion();
+}
+
+render();
+</script>
+</body>
+</html>
