@@ -11,170 +11,97 @@
 body{margin:0;background:linear-gradient(145deg,#fff4f8,#f5f1ff 55%,#effaf6);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:35px}
 header{padding:26px 17px 18px;text-align:center;background:#ffffffd9;border-bottom:1px solid var(--line)}
 .brand{font-size:12px;letter-spacing:2px;color:#8c78c9;font-weight:800}
-h1{font-size:clamp(28px,7vw,42px);margin:8px 0 3px}
-h1 span{color:#e978a5}
+h1{font-size:clamp(28px,7vw,42px);margin:8px 0 3px}h1 span{color:#e978a5}
 .subtitle{color:var(--muted);font-size:14px}
 .wrap{max-width:960px;margin:auto;padding:14px}
 .topcard,.card{background:#ffffffeb;border:1px solid var(--line);border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 8px 24px #604b7810}
 .topcard{background:linear-gradient(120deg,#fff,#fff4f8)}
 .kicker{display:inline-block;background:#f1ebff;color:#7865b6;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800}
 h2{font-size:21px;margin:8px 0}h3{font-size:17px;margin:5px 0 10px}
-p{line-height:1.65;margin:8px 0}.muted,.note{color:var(--muted)}
-.note{font-size:12px}
+p{line-height:1.65;margin:8px 0}.muted,.note{color:var(--muted)}.note{font-size:12px}
 nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0 14px;position:sticky;top:0;z-index:5;background:#fff9}
 nav button,.btn{border:0;border-radius:99px;padding:10px 14px;background:#fff;color:var(--ink);font-weight:750;white-space:nowrap;box-shadow:0 3px 12px #4b3a6010}
 nav button.active,.primary{background:var(--lav)!important;color:white!important}
-button{cursor:pointer;font:inherit}
-.panel{display:none}.panel.active{display:block}
+button{cursor:pointer;font:inherit}.panel{display:none}.panel.active{display:block}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .word{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px}
-.hanzi{font-size:30px;font-weight:850;letter-spacing:1px}
-.py{color:#8b78c9;font-size:15px;margin:3px 0}
-.meaning{font-weight:700;margin:5px 0}
-.word p{font-size:13px;color:#665d72}
+.hanzi{font-size:30px;font-weight:850;letter-spacing:1px}.py{color:#8b78c9;font-size:15px;margin:3px 0}
+.meaning{font-weight:700;margin:5px 0}.word p{font-size:13px;color:#665d72}
 .pill{font-size:11px;background:#f6f0ff;color:#806dbb;border-radius:99px;padding:4px 8px;display:inline-block}
-.btn{margin:5px 4px 3px 0}
-.listen{background:#fff0f6}
+.btn{margin:5px 4px 3px 0}.listen{background:#fff0f6}
 .flash{background:linear-gradient(135deg,#fff3f8,#f3f0ff);border:1px dashed #d8c9ef;border-radius:20px;padding:20px;text-align:center;margin:12px 0}
-.big{font-size:52px;font-weight:900}
-.audio{width:100%;margin:8px 0}.audio-item{padding:12px 0;border-bottom:1px solid var(--line)}.audio-status{font-size:12px;color:#a14b68;min-height:18px}
+.big{font-size:52px;font-weight:900}.audio{width:100%;margin:8px 0}.audio-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.audio-status{font-size:12px;color:#a14b68;min-height:18px}
 .dialogue{padding:12px;border-radius:14px;background:#fff8fb;margin:8px 0}
 .line{padding:5px 0;border-bottom:1px dashed #eee5f0;line-height:1.6}
-.zh{font-size:18px;font-weight:700}
-.pyline{color:#8978b9;font-size:13px}
-.vi{color:#6e6578;font-size:13px}
+.zh{font-size:18px;font-weight:700}.pyline{color:#8978b9;font-size:13px}.vi{color:#6e6578;font-size:13px}
 .grammar{border-left:4px solid var(--lav);padding:10px 13px;background:#faf8ff;border-radius:0 13px 13px 0;margin:10px 0}
 .example{background:#fff8f3;border-radius:12px;padding:10px;margin:8px 0}
 input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit}
 .quizq{font-size:23px;font-weight:800;margin:15px 0}
 .choice{display:block;width:100%;text-align:left;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff;margin:7px 0;color:var(--ink)}
-.choice:active{background:#f4efff}
-.feedback{min-height:26px;font-weight:750;margin:10px 0}
+.choice:active{background:#f4efff}.feedback{min-height:26px;font-weight:750;margin:10px 0}
 .progress{height:9px;background:#eee8f2;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lav))}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 @media(max-width:560px){.wrap{padding:10px}.topcard,.card{padding:14px}nav{margin:0 -10px;padding-left:10px}.big{font-size:44px}}
 </style>
 </head>
 <body>
-<header>
- <div class="brand">✦ MASTER 中文 ✦</div>
- <h1>新同學 <span>🌸</span></h1>
- <div class="subtitle">Bài 1 · The New Classmate · Bạn học mới</div>
-</header>
+<header><div class="brand">✦ MASTER 中文 ✦</div><h1>新同學 <span>🌸</span></h1><div class="subtitle">Bài 1 · The New Classmate · Bạn học mới</div></header>
 <div class="wrap">
- <section class="topcard">
-  <span class="kicker">時代華語 · MODERN CHINESE</span>
-  <h2>Chào mừng bạn đến với Bài 1!</h2>
-  <p>Học cách chào hỏi, giới thiệu tên, hỏi quốc tịch, nói về sở thích và làm quen với bạn mới.</p>
-  <div class="note">Nội dung được xây dựng từ những trang sách bạn đã gửi. Phần mở rộng sẽ được đánh dấu riêng.</div>
- </section>
- <nav aria-label="Điều hướng bài học">
-  <button class="active" data-tab="vocab">📚 Từ vựng</button>
-  <button data-tab="phrases">💬 Cụm từ</button>
-  <button data-tab="grammar">🧩 Ngữ pháp</button>
-  <button data-tab="dialogue">🗣️ Hội thoại</button>
-  <button data-tab="reading">📖 Bài đọc</button>
-  <button data-tab="audio">🎧 Luyện nghe</button>
-  <button data-tab="quiz">✍️ Kiểm tra</button>
- </nav>
-
- <section id="vocab" class="panel active">
-  <div class="card">
-   <span class="kicker">生詞 VOCABULARY</span><h2>Từ vựng theo sách</h2>
-   <p class="muted">Chạm nút 🔊 để nghe phát âm bằng giọng tiếng Trung trên thiết bị. Có thể tìm từ bằng chữ Hán hoặc nghĩa tiếng Việt.</p>
-   <input id="searchWord" type="text" placeholder="Tìm từ vựng...">
-  </div>
-  <div class="grid" id="wordList"></div>
- </section>
-
- <section id="phrases" class="panel">
-  <div class="card"><span class="kicker">PHRASES</span><h2>Cụm từ trong sách</h2>
-   <div class="word"><div class="hanzi">你好 / 妳好</div><div class="py">nǐ hǎo</div><div class="meaning">Xin chào</div><button class="btn listen" onclick="speak('你好')">🔊 Nghe</button></div>
-   <div class="word"><div class="hanzi">好</div><div class="py">hǎo</div><div class="meaning">Tốt; khỏe; ổn</div><div class="example">A：你好嗎？<br>B：我很好。<br><span class="vi">Bạn khỏe không? – Tôi rất khỏe.</span></div><button class="btn listen" onclick="speak('你好嗎？我很好。')">🔊 Nghe câu</button></div>
-   <div class="word"><div class="hanzi">請問</div><div class="py">qǐngwèn</div><div class="meaning">Xin hỏi; cho hỏi</div><div class="example">請問你是臺灣人嗎？<br><span class="vi">Xin hỏi, bạn là người Đài Loan phải không?</span></div><button class="btn listen" onclick="speak('請問你是臺灣人嗎？')">🔊 Nghe câu</button></div>
-  </div>
- </section>
-
- <section id="grammar" class="panel">
-  <div class="card"><span class="kicker">語法 GRAMMAR</span><h2>Ngữ pháp Bài 1</h2>
-   <div class="grammar"><b>1. Câu với 叫、姓、是</b><p>叫 dùng để nói tên được gọi; 姓 dùng để nói họ; 是 dùng để xác định hoặc giới thiệu.</p>
-    <div class="example">我叫王宜文。<br><span class="pyline">Wǒ jiào Wáng Yíwén.</span><br><span class="vi">Tôi tên là Vương Nghi Văn.</span></div>
-    <div class="example">我姓王。<br><span class="pyline">Wǒ xìng Wáng.</span><br><span class="vi">Tôi họ Vương.</span></div>
-    <div class="example">他是臺灣人。<br><span class="pyline">Tā shì Táiwān rén.</span><br><span class="vi">Anh ấy là người Đài Loan.</span></div>
-   </div>
-   <div class="grammar"><b>2. 很 / 不 + tính từ trạng thái</b><p>很 và 不 đứng trước tính từ/trạng thái. Theo phần giải thích trong sách, không cần thêm 是 trước tính từ trong mẫu này.</p>
-    <div class="example">她很漂亮。<br><span class="pyline">Tā hěn piàoliang.</span><br><span class="vi">Cô ấy rất xinh đẹp.</span></div>
-    <div class="example">他不累。<br><span class="pyline">Tā bú lèi.</span><br><span class="vi">Anh ấy không mệt.</span></div>
-   </div>
-   <div class="grammar"><b>3. Câu hỏi Có/Không với 嗎</b><p>Thêm 嗎 ở cuối câu trần thuật để tạo câu hỏi, không đổi trật tự câu.</p>
-    <div class="example">他是臺灣人嗎？<br><span class="pyline">Tā shì Táiwān rén ma?</span><br><span class="vi">Anh ấy là người Đài Loan phải không?</span></div>
-   </div>
-   <div class="grammar"><b>4. Câu hỏi rút gọn với 呢</b><p>呢 đặt cuối câu để hỏi lại hoặc hỏi “còn… thì sao?”.</p>
-    <div class="example">我是臺灣人，你呢？<br><span class="pyline">Wǒ shì Táiwān rén, nǐ ne?</span><br><span class="vi">Tôi là người Đài Loan, còn bạn?</span></div>
-   </div>
-   <div class="grammar"><b>5. Cấu trúc Chủ ngữ + Động từ + Tân ngữ</b><p>Trong câu khẳng định hoặc phủ định, động từ đi trước tân ngữ; 不 đứng trước động từ.</p>
-    <div class="example">我喜歡他。 / 我不喜歡他。<br><span class="pyline">Wǒ xǐhuān tā. / Wǒ bù xǐhuān tā.</span><br><span class="vi">Tôi thích anh ấy. / Tôi không thích anh ấy.</span></div>
-   </div>
-  </div>
- </section>
-
- <section id="dialogue" class="panel">
-  <div class="card"><span class="kicker">對話 DIALOGUE 2</span><h2>在教室 · Trong lớp học</h2>
-   <div class="dialogue">
-    <div class="line"><b>中明：</b><span class="zh">你好！我是李中明，請問妳叫什麼名字？</span><div class="vi">Xin chào! Tôi là Lý Trung Minh, xin hỏi bạn tên là gì?</div></div>
-    <div class="line"><b>友美：</b><span class="zh">我姓小林，叫友美。</span><div class="vi">Tôi họ Tiểu Lâm, tên là Hữu Mỹ.</div></div>
-    <div class="line"><b>中明：</b><span class="zh">請問妳是哪國人？</span><div class="vi">Xin hỏi bạn là người nước nào?</div></div>
-    <div class="line"><b>友美：</b><span class="zh">我是日本人，你呢？</span><div class="vi">Tôi là người Nhật Bản, còn bạn?</div></div>
-    <div class="line"><b>中明：</b><span class="zh">我是印尼人。妳喜歡臺灣嗎？</span><div class="vi">Tôi là người Indonesia. Bạn có thích Đài Loan không?</div></div>
-    <div class="line"><b>友美：</b><span class="zh">我喜歡臺灣。</span><div class="vi">Tôi thích Đài Loan.</div></div>
-   </div>
-   <button class="btn primary" onclick="speak('你好！我是李中明，請問妳叫什麼名字？我姓小林，叫友美。請問妳是哪國人？我是日本人，你呢？我是印尼人。妳喜歡臺灣嗎？我喜歡臺灣。')">🔊 Nghe toàn hội thoại</button>
-   <p class="note">Lưu ý: Đây là Dialogue 2 đọc được trong ảnh bạn gửi. Mình chưa tự điền nội dung Dialogue 1 vì chưa có trang đó trong tài liệu hiển thị.</p>
-  </div>
- </section>
-
- <section id="reading" class="panel">
-  <div class="card"><span class="kicker">短文 READING</span><h2>自我介紹 · Tự giới thiệu</h2>
-   <div class="dialogue">
-    <div class="zh">大家早安！我姓小林，叫友美。我是日本人。我喜歡臺灣。臺灣朋友很可愛。我愛吃水果，愛喝珍珠奶茶。謝謝大家！</div>
-    <p class="note">Nội dung được đối chiếu với phần Text in Pinyin ở trang bên cạnh để khôi phục các chữ bị khuất trong ảnh.</p>
-   </div>
-   <h3>Ý chính bài đọc</h3>
-   <ul><li>Chào buổi sáng mọi người.</li><li>Giới thiệu họ 小林 và tên 友美.</li><li>Giới thiệu mình là người Nhật Bản.</li><li>Nói về bạn bè Đài Loan, sở thích ăn trái cây và uống trà sữa trân châu.</li></ul>
-   <h3>Từ vựng bổ sung trong bài đọc</h3>
-   <div class="grid">
-    <div class="word"><div class="hanzi">大家</div><div class="py">dàjiā</div><div class="meaning">Mọi người</div><button class="btn listen" onclick="speak('大家')">🔊</button></div>
-    <div class="word"><div class="hanzi">朋友</div><div class="py">péngyǒu</div><div class="meaning">Bạn bè</div><button class="btn listen" onclick="speak('朋友')">🔊</button></div>
-    <div class="word"><div class="hanzi">愛</div><div class="py">ài</div><div class="meaning">Yêu; thích</div><button class="btn listen" onclick="speak('愛')">🔊</button></div>
-    <div class="word"><div class="hanzi">吃</div><div class="py">chī</div><div class="meaning">Ăn</div><button class="btn listen" onclick="speak('吃')">🔊</button></div>
-    <div class="word"><div class="hanzi">水果</div><div class="py">shuǐguǒ</div><div class="meaning">Trái cây</div><button class="btn listen" onclick="speak('水果')">🔊</button></div>
-   </div>
-  </div>
- </section>
-
- <section id="audio" class="panel">
-  <div class="card"><span class="kicker">LISTENING</span><h2>File nghe của giáo trình</h2>
-   <p class="muted">Ba file nghe của giáo trình. Để phát được trên GitHub Pages, hãy tải đúng ba file MP3 vào cùng thư mục với trang HTML và giữ nguyên tên file.</p>
-   <div class="audio-item"><b>Phần nghe 1 · B1-01-1-2.mp3</b><audio class="audio" controls playsinline preload="none" src="./B1-01-1-2.mp3"></audio><div class="audio-status" aria-live="polite"></div></div>
-   <div class="audio-item"><b>Phần nghe 2 · B1-01-2-2.mp3</b><audio class="audio" controls playsinline preload="none" src="./B1-01-2-2.mp3"></audio><div class="audio-status" aria-live="polite"></div></div>
-   <div class="audio-item"><b>Phần nghe 3 · B1-01-3-2.mp3</b><audio class="audio" controls playsinline preload="none" src="./B1-01-3-2.mp3"></audio><div class="audio-status" aria-live="polite"></div></div>
-   <div class="grammar" style="margin-top:18px"><b>🎤 Luyện nói thử</b><p>Nhấn Bắt đầu, đọc một câu tiếng Trung, sau đó nhấn Dừng. Tính năng nhận diện giọng nói phụ thuộc trình duyệt và quyền micro.</p><button class="btn primary" id="startSpeech">🎤 Bắt đầu nói</button><button class="btn" id="stopSpeech" disabled>Dừng</button><p id="speechResult" aria-live="polite">Kết quả nhận diện sẽ hiện ở đây.</p><p id="speechStatus" class="note" aria-live="polite"></p></div>
-   <p class="note">Nếu trình phát báo lỗi, thường là file MP3 chưa được tải lên GitHub, nằm sai thư mục hoặc tên file không khớp. Không thể phát file chỉ vì tên file đã được ghi trong HTML.</p>
-  </div>
- </section>
-
- <section id="quiz" class="panel">
-  <div class="card"><span class="kicker">練習 EXERCISE</span><h2>Kiểm tra nhanh Bài 1</h2>
-   <div class="progress"><i id="quizProgress"></i></div>
-   <div class="muted" id="quizCount">Câu 1</div>
-   <div class="quizq" id="question"></div>
-   <div id="answers"></div>
-   <div class="feedback" id="feedback"></div>
-   <button class="btn primary" id="nextQuestion" style="display:none">Câu tiếp theo →</button>
-   <div id="quizResult"></div>
-  </div>
- </section>
- <footer>MASTER 中文 · 學中文，一步一步來 🌷<br>Học tiếng Trung Đài Loan từng bước một.</footer>
+<section class="topcard"><span class="kicker">時代華語 · MODERN CHINESE</span><h2>Chào mừng bạn đến với Bài 1!</h2><p>Học cách chào hỏi, giới thiệu tên, hỏi quốc tịch, nói về sở thích và làm quen với bạn mới.</p><div class="note">Nội dung được xây dựng từ những trang sách bạn đã gửi. Phần mở rộng sẽ được đánh dấu riêng.</div></section>
+<nav aria-label="Điều hướng bài học">
+<button class="active" data-tab="vocab">📚 Từ vựng</button><button data-tab="phrases">💬 Cụm từ</button><button data-tab="grammar">🧩 Ngữ pháp</button><button data-tab="dialogue">🗣️ Hội thoại</button><button data-tab="reading">📖 Bài đọc</button><button data-tab="audio">🎧 Luyện nghe</button><button data-tab="quiz">✍️ Kiểm tra</button>
+</nav>
+<section id="vocab" class="panel active">
+<div class="card"><span class="kicker">生詞 VOCABULARY · PHẦN 1</span><h2>Từ vựng chính theo sách</h2><p class="muted">Chạm nút 🔊 để nghe phát âm bằng giọng tiếng Trung trên thiết bị. Có thể tìm từ bằng chữ Hán hoặc nghĩa tiếng Việt.</p><input id="searchWord" type="text" placeholder="Tìm từ vựng..."></div>
+<div class="grid" id="wordList"></div>
+<div class="card"><span class="kicker">PHẦN 2</span><h2>Từ vựng bổ sung trong bài đọc</h2><div class="grid">
+<div class="word"><div class="hanzi">大家</div><div class="py">dàjiā</div><div class="meaning">Mọi người</div><p><b>Ví dụ:</b> 大家早安！</p><button class="btn listen" onclick="speak('大家')">🔊 Nghe</button></div>
+<div class="word"><div class="hanzi">朋友</div><div class="py">péngyǒu</div><div class="meaning">Bạn bè</div><p><b>Ví dụ:</b> 臺灣朋友很可愛。</p><button class="btn listen" onclick="speak('朋友')">🔊 Nghe</button></div>
+<div class="word"><div class="hanzi">愛</div><div class="py">ài</div><div class="meaning">Yêu; thích</div><p><b>Ví dụ:</b> 我愛吃水果。</p><button class="btn listen" onclick="speak('愛')">🔊 Nghe</button></div>
+<div class="word"><div class="hanzi">吃</div><div class="py">chī</div><div class="meaning">Ăn</div><p><b>Ví dụ:</b> 我愛吃水果。</p><button class="btn listen" onclick="speak('吃')">🔊 Nghe</button></div>
+<div class="word"><div class="hanzi">水果</div><div class="py">shuǐguǒ</div><div class="meaning">Trái cây</div><p><b>Ví dụ:</b> 我愛吃水果。</p><button class="btn listen" onclick="speak('水果')">🔊 Nghe</button></div>
+</div></div>
+<div class="card"><span class="kicker">PHẦN 3</span><h2>Cụm từ và mẫu nói</h2>
+<div class="word"><div class="hanzi">你好 / 妳好</div><div class="py">nǐ hǎo</div><div class="meaning">Xin chào</div><button class="btn listen" onclick="speak('你好')">🔊 Nghe</button></div>
+<div class="word"><div class="hanzi">請問</div><div class="py">qǐngwèn</div><div class="meaning">Xin hỏi; cho hỏi</div><p><b>Ví dụ:</b> 請問妳叫什麼名字？</p><button class="btn listen" onclick="speak('請問妳叫什麼名字？')">🔊 Nghe</button></div>
+<div class="word"><div class="hanzi">你呢？</div><div class="py">nǐ ne</div><div class="meaning">Còn bạn thì sao?</div><p><b>Ví dụ:</b> 我是臺灣人，你呢？</p><button class="btn listen" onclick="speak('我是臺灣人，你呢？')">🔊 Nghe</button></div>
+</div>
+</section>
+<section id="phrases" class="panel"><div class="card"><span class="kicker">PHRASES</span><h2>Cụm từ trong sách</h2>
+<div class="word"><div class="hanzi">你好 / 妳好</div><div class="py">nǐ hǎo</div><div class="meaning">Xin chào</div><button class="btn listen" onclick="speak('你好')">🔊 Nghe</button></div>
+<div class="word"><div class="hanzi">好</div><div class="py">hǎo</div><div class="meaning">Tốt; khỏe; ổn</div><div class="example">A：你好嗎？<br>B：我很好。<br><span class="vi">Bạn khỏe không? – Tôi rất khỏe.</span></div><button class="btn listen" onclick="speak('你好嗎？我很好。')">🔊 Nghe câu</button></div>
+<div class="word"><div class="hanzi">請問</div><div class="py">qǐngwèn</div><div class="meaning">Xin hỏi; cho hỏi</div><div class="example">請問你是臺灣人嗎？<br><span class="vi">Xin hỏi, bạn là người Đài Loan phải không?</span></div><button class="btn listen" onclick="speak('請問你是臺灣人嗎？')">🔊 Nghe câu</button></div></div></section>
+<section id="grammar" class="panel"><div class="card"><span class="kicker">語法 GRAMMAR</span><h2>Ngữ pháp Bài 1</h2>
+<div class="grammar"><b>1. Câu với 叫、姓、是</b><p>叫 dùng để nói tên được gọi; 姓 dùng để nói họ; 是 dùng để xác định hoặc giới thiệu.</p><div class="example">我叫王宜文。<br><span class="pyline">Wǒ jiào Wáng Yíwén.</span><br><span class="vi">Tôi tên là Vương Nghi Văn.</span></div><div class="example">我姓王。<br><span class="pyline">Wǒ xìng Wáng.</span><br><span class="vi">Tôi họ Vương.</span></div><div class="example">他是臺灣人。<br><span class="pyline">Tā shì Táiwān rén.</span><br><span class="vi">Anh ấy là người Đài Loan.</span></div></div>
+<div class="grammar"><b>2. 很 / 不 + tính từ trạng thái</b><p>很 và 不 đứng trước tính từ/trạng thái. Không cần thêm 是 trước tính từ trong mẫu này.</p><div class="example">她很漂亮。<br><span class="pyline">Tā hěn piàoliang.</span><br><span class="vi">Cô ấy rất xinh đẹp.</span></div><div class="example">他不累。<br><span class="pyline">Tā bú lèi.</span><br><span class="vi">Anh ấy không mệt.</span></div></div>
+<div class="grammar"><b>3. Câu hỏi Có/Không với 嗎</b><p>Thêm 嗎 ở cuối câu trần thuật để tạo câu hỏi.</p><div class="example">他是臺灣人嗎？<br><span class="pyline">Tā shì Táiwān rén ma?</span><br><span class="vi">Anh ấy là người Đài Loan phải không?</span></div></div>
+<div class="grammar"><b>4. Câu hỏi rút gọn với 呢</b><p>呢 đặt cuối câu để hỏi lại hoặc hỏi “còn… thì sao?”.</p><div class="example">我是臺灣人，你呢？<br><span class="pyline">Wǒ shì Táiwān rén, nǐ ne?</span><br><span class="vi">Tôi là người Đài Loan, còn bạn?</span></div></div>
+<div class="grammar"><b>5. Cấu trúc Chủ ngữ + Động từ + Tân ngữ</b><p>Động từ đi trước tân ngữ; 不 đứng trước động từ.</p><div class="example">我喜歡他。 / 我不喜歡他。<br><span class="pyline">Wǒ xǐhuān tā. / Wǒ bù xǐhuān tā.</span><br><span class="vi">Tôi thích anh ấy. / Tôi không thích anh ấy.</span></div></div></div></section>
+<section id="dialogue" class="panel"><div class="card"><span class="kicker">對話 DIALOGUE 2</span><h2>在教室 · Trong lớp học</h2><div class="dialogue">
+<div class="line"><b>中明：</b><span class="zh">你好！我是李中明，請問妳叫什麼名字？</span><div class="vi">Xin chào! Tôi là Lý Trung Minh, xin hỏi bạn tên là gì?</div></div>
+<div class="line"><b>友美：</b><span class="zh">我姓小林，叫友美。</span><div class="vi">Tôi họ Tiểu Lâm, tên là Hữu Mỹ.</div></div>
+<div class="line"><b>中明：</b><span class="zh">請問妳是哪國人？</span><div class="vi">Xin hỏi bạn là người nước nào?</div></div>
+<div class="line"><b>友美：</b><span class="zh">我是日本人，你呢？</span><div class="vi">Tôi là người Nhật Bản, còn bạn?</div></div>
+<div class="line"><b>中明：</b><span class="zh">我是印尼人。妳喜歡臺灣嗎？</span><div class="vi">Tôi là người Indonesia. Bạn có thích Đài Loan không?</div></div>
+<div class="line"><b>友美：</b><span class="zh">我喜歡臺灣。</span><div class="vi">Tôi thích Đài Loan.</div></div></div>
+<button class="btn primary" onclick="speak('你好！我是李中明，請問妳叫什麼名字？我姓小林，叫友美。請問妳是哪國人？我是日本人，你呢？我是印尼人。妳喜歡臺灣嗎？我喜歡臺灣。')">🔊 Nghe toàn hội thoại</button>
+<p class="note">Đây là Dialogue 2 đọc được trong ảnh bạn gửi. Chưa tự điền Dialogue 1 vì chưa có trang đó trong tài liệu hiển thị.</p></div></section>
+<section id="reading" class="panel"><div class="card"><span class="kicker">短文 READING</span><h2>自我介紹 · Tự giới thiệu</h2><div class="dialogue"><div class="zh">大家早安！我姓小林，叫友美。我是日本人。我喜歡臺灣。臺灣朋友很可愛。我愛吃水果，愛喝珍珠奶茶。謝謝大家！</div><p class="note">Nội dung được đối chiếu với phần Text in Pinyin ở trang bên cạnh để khôi phục các chữ bị khuất trong ảnh.</p></div><h3>Ý chính bài đọc</h3><ul><li>Chào buổi sáng mọi người.</li><li>Giới thiệu họ 小林 và tên 友美.</li><li>Giới thiệu mình là người Nhật Bản.</li><li>Nói về bạn bè Đài Loan, sở thích ăn trái cây và uống trà sữa trân châu.</li></ul><h3>Từ vựng bổ sung trong bài đọc</h3><div class="grid">
+<div class="word"><div class="hanzi">大家</div><div class="py">dàjiā</div><div class="meaning">Mọi người</div><button class="btn listen" onclick="speak('大家')">🔊</button></div>
+<div class="word"><div class="hanzi">朋友</div><div class="py">péngyǒu</div><div class="meaning">Bạn bè</div><button class="btn listen" onclick="speak('朋友')">🔊</button></div>
+<div class="word"><div class="hanzi">愛</div><div class="py">ài</div><div class="meaning">Yêu; thích</div><button class="btn listen" onclick="speak('愛')">🔊</button></div>
+<div class="word"><div class="hanzi">吃</div><div class="py">chī</div><div class="meaning">Ăn</div><button class="btn listen" onclick="speak('吃')">🔊</button></div>
+<div class="word"><div class="hanzi">水果</div><div class="py">shuǐguǒ</div><div class="meaning">Trái cây</div><button class="btn listen" onclick="speak('水果')">🔊</button></div></div></div></section>
+<section id="audio" class="panel"><div class="card"><span class="kicker">LISTENING</span><h2>File nghe của giáo trình</h2><p class="muted">Ba file nghe của giáo trình. Giữ ba file MP3 cùng thư mục với trang HTML và giữ nguyên tên file.</p>
+<div class="audio-item"><b>Phần nghe 1 · B1-01-1-2.mp3</b><audio class="audio" controls playsinline preload="none" src="./B1-01-1-2.mp3"></audio><div class="audio-status" aria-live="polite"></div></div>
+<div class="audio-item"><b>Phần nghe 2 · B1-01-2-2.mp3</b><audio class="audio" controls playsinline preload="none" src="./B1-01-2-2.mp3"></audio><div class="audio-status" aria-live="polite"></div></div>
+<div class="audio-item"><b>Phần nghe 3 · B1-01-3-2.mp3</b><audio class="audio" controls playsinline preload="none" src="./B1-01-3-2.mp3"></audio><div class="audio-status" aria-live="polite"></div></div>
+<div class="grammar" style="margin-top:18px"><b>🎤 Luyện nói thử</b><p>Nhấn Bắt đầu, đọc một câu tiếng Trung, sau đó nhấn Dừng. Tính năng nhận diện giọng nói phụ thuộc trình duyệt và quyền micro.</p><button class="btn primary" id="startSpeech">🎤 Bắt đầu nói</button><button class="btn" id="stopSpeech" disabled>Dừng</button><p id="speechResult" aria-live="polite">Kết quả nhận diện sẽ hiện ở đây.</p><p id="speechStatus" class="note" aria-live="polite"></p></div>
+<p class="note">Nếu trình phát báo lỗi, kiểm tra file MP3 đã được tải lên đúng thư mục và đúng tên chưa.</p></div></section>
+<section id="quiz" class="panel"><div class="card"><span class="kicker">練習 EXERCISE</span><h2>Kiểm tra nhanh Bài 1</h2><div class="progress"><i id="quizProgress"></i></div><div class="muted" id="quizCount">Câu 1</div><div class="quizq" id="question"></div><div id="answers"></div><div class="feedback" id="feedback"></div><button class="btn primary" id="nextQuestion" style="display:none">Câu tiếp theo →</button><div id="quizResult"></div></div></section>
+<footer>MASTER 中文 · 學中文，一步一步來 🌷<br>Học tiếng Trung Đài Loan từng bước một.</footer>
 </div>
 <script>
 const vocab=[
@@ -204,46 +131,37 @@ const vocab=[
 ['印尼','Yìnní','Indonesia','Tên quốc gia.','我是印尼人。'],
 ['喜歡','xǐhuān','thích','Động từ chỉ sở thích.','我喜歡臺灣。']
 ];
-// Đọc tiếng Trung Phồn thể: ưu tiên giọng zh-TW nếu thiết bị có cài.
+// Phát âm tiếng Trung: gọi speak trực tiếp trong thao tác chạm để Safari iPhone không mất quyền phát âm.
 let zhVoices=[];
 function loadZhVoices(){if(!('speechSynthesis' in window))return;zhVoices=window.speechSynthesis.getVoices().filter(v=>/^zh[-_]TW/i.test(v.lang));}
 if('speechSynthesis' in window){loadZhVoices();window.speechSynthesis.onvoiceschanged=loadZhVoices;}
 function speak(t){
  if(!('speechSynthesis' in window)){alert('Trình duyệt này chưa hỗ trợ đọc văn bản. Hãy dùng file nghe MP3 của giáo trình.');return;}
- const synth=window.speechSynthesis;synth.cancel();
- const u=new SpeechSynthesisUtterance(String(t));u.lang='zh-TW';u.rate=.82;u.pitch=1;
+ const synth=window.speechSynthesis;
+ synth.cancel();
+ const u=new SpeechSynthesisUtterance(String(t));
+ u.lang='zh-TW';u.rate=.82;u.pitch=1;
  loadZhVoices();if(zhVoices.length)u.voice=zhVoices[0];
  u.onerror=()=>{const n=document.getElementById('speechStatus');if(n)n.textContent='Không phát được giọng đọc tự động trên thiết bị này. Hãy thử file MP3.';};
- // Một số phiên bản Safari cần chờ hàng đợi được làm sạch sau cancel.
- window.setTimeout(()=>synth.speak(u),80);
+ // Quan trọng: không dùng setTimeout ở đây; phát ngay trong lần chạm nút của người học.
+ synth.speak(u);
 }
 function renderWords(filter=''){const box=document.getElementById('wordList');box.innerHTML='';vocab.filter(w=>w.join(' ').toLowerCase().includes(filter.toLowerCase())).forEach(w=>{const d=document.createElement('article');d.className='word';d.innerHTML=`<span class="pill">生詞</span><div class="hanzi">${w[0]}</div><div class="py">${w[1]}</div><div class="meaning">${w[2]}</div><p><b>Cách dùng:</b> ${w[3]}</p><p><b>Ví dụ:</b> ${w[4]}</p><button class="btn listen">🔊 Nghe phát âm</button>`;d.querySelector('button').onclick=()=>speak(w[0]);box.appendChild(d)})}
 renderWords();document.getElementById('searchWord').addEventListener('input',e=>renderWords(e.target.value));
-
-// Báo lỗi rõ ràng khi file MP3 chưa có trên GitHub hoặc đường dẫn sai.
-document.querySelectorAll('#audio audio').forEach((player)=>{
- const status=player.parentElement.querySelector('.audio-status');
- player.addEventListener('error',()=>{if(status)status.textContent='Chưa tìm thấy file MP3. Kiểm tra file đã được tải lên đúng thư mục và đúng tên chưa.';});
- player.addEventListener('canplay',()=>{if(status)status.textContent='File âm thanh đã sẵn sàng.';});
-});
-
-// Nhận diện giọng nói nếu trình duyệt có hỗ trợ Web Speech API.
+document.querySelectorAll('#audio audio').forEach(player=>{const status=player.parentElement.querySelector('.audio-status');player.addEventListener('error',()=>{if(status)status.textContent='Chưa tìm thấy file MP3. Kiểm tra file đã tải lên đúng thư mục và đúng tên chưa.';});player.addEventListener('canplay',()=>{if(status)status.textContent='File âm thanh đã sẵn sàng.';});});
 (function setupSpeechRecognition(){
- const start=document.getElementById('startSpeech'),stop=document.getElementById('stopSpeech');
- const result=document.getElementById('speechResult'),status=document.getElementById('speechStatus');
- if(!start||!stop)return;
- const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Recognition){start.disabled=true;status.textContent='Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Có thể dùng nút nghe và luyện đọc thủ công; thử Chrome nếu muốn kiểm tra micro.';return;}
- const rec=new Recognition();rec.lang='zh-TW';rec.continuous=true;rec.interimResults=true;
- rec.onstart=()=>{start.disabled=true;stop.disabled=false;status.textContent='Đang nghe… Hãy nói tiếng Trung.';};
- rec.onresult=(event)=>{let text='';for(let i=event.resultIndex;i<event.results.length;i++)text+=event.results[i][0].transcript;result.textContent=text||'Chưa nhận diện được lời nói.';};
- rec.onerror=(event)=>{status.textContent='Micro gặp lỗi: '+event.error+'. Hãy kiểm tra quyền micro của Safari.';};
- rec.onend=()=>{start.disabled=false;stop.disabled=true;};
- start.addEventListener('click',()=>{try{rec.start();}catch(e){status.textContent='Micro đang khởi động hoặc chưa sẵn sàng. Thử nhấn lại sau vài giây.';}});
- stop.addEventListener('click',()=>rec.stop());
+const start=document.getElementById('startSpeech'),stop=document.getElementById('stopSpeech'),result=document.getElementById('speechResult'),status=document.getElementById('speechStatus');
+if(!start||!stop)return;const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Recognition){start.disabled=true;status.textContent='Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Có thể dùng nút nghe và luyện đọc thủ công; thử Chrome nếu muốn kiểm tra micro.';return;}
+const rec=new Recognition();rec.lang='zh-TW';rec.continuous=true;rec.interimResults=true;
+rec.onstart=()=>{start.disabled=true;stop.disabled=false;status.textContent='Đang nghe… Hãy nói tiếng Trung.';};
+rec.onresult=event=>{let text='';for(let i=event.resultIndex;i<event.results.length;i++)text+=event.results[i][0].transcript;result.textContent=text||'Chưa nhận diện được lời nói.';};
+rec.onerror=event=>{status.textContent='Micro gặp lỗi: '+event.error+'. Hãy kiểm tra quyền micro của Safari.';};
+rec.onend=()=>{start.disabled=false;stop.disabled=true;};
+start.addEventListener('click',()=>{try{rec.start();}catch(e){status.textContent='Micro đang khởi động hoặc chưa sẵn sàng. Thử nhấn lại sau vài giây.';}});
+stop.addEventListener('click',()=>rec.stop());
 })();
-
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}));
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}));
 const qs=[
 ['新 có nghĩa là gì?',['Cũ','Mới','Đẹp','Bạn học'],1],
 ['同學 nghĩa là gì?',['Bạn học','Gia đình','Giáo viên','Quốc gia'],0],
@@ -254,9 +172,8 @@ const qs=[
 ['喜歡 có nghĩa là gì?',['Biết','Ăn','Thích','Gọi là'],2],
 ['漂亮 có nghĩa là gì?',['Mệt','Đáng yêu','Xinh đẹp','Mới'],2]
 ];let qi=0,score=0,locked=false;
-function showQ(){locked=false;const q=qs[qi];document.getElementById('quizCount').textContent=`Câu ${qi+1}/${qs.length}`;document.getElementById('quizProgress').style.width=(qi/qs.length*100)+'%';document.getElementById('question').textContent=q[0];document.getElementById('feedback').textContent='';document.getElementById('nextQuestion').style.display='none';document.getElementById('quizResult').textContent='';const a=document.getElementById('answers');a.innerHTML='';q[1].forEach((v,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=v;b.onclick=()=>{if(locked)return;locked=true;if(i===q[2]){score++;document.getElementById('feedback').textContent='🌸 Chính xác!';}else{document.getElementById('feedback').textContent='Chưa đúng. Đáp án: '+q[1][q[2]];}document.getElementById('nextQuestion').style.display='inline-block';};a.appendChild(b)})}
-document.getElementById('nextQuestion').onclick=()=>{qi++;if(qi<qs.length)showQ();else{document.getElementById('question').textContent='Bạn đã hoàn thành!';document.getElementById('answers').innerHTML='';document.getElementById('feedback').textContent=`Kết quả: ${score}/${qs.length} câu đúng.`;document.getElementById('quizProgress').style.width='100%';document.getElementById('nextQuestion').style.display='none';document.getElementById('quizResult').innerHTML='<button class="btn primary" onclick="restartQuiz()">Làm lại bài kiểm tra</button>'}};
-function restartQuiz(){qi=0;score=0;showQ()}showQ();
+function showQ(){locked=false;const q=qs[qi];document.getElementById('quizCount').textContent=`Câu ${qi+1}/${qs.length}`;document.getElementById('quizProgress').style.width=(qi/qs.length*100)+'%';document.getElementById('question').textContent=q[0];document.getElementById('feedback').textContent='';document.getElementById('nextQuestion').style.display='none';document.getElementById('quizResult').textContent='';const a=document.getElementById('answers');a.innerHTML='';q[1].forEach((v,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=v;b.onclick=()=>{if(locked)return;locked=true;if(i===q[2]){score++;document.getElementById('feedback').textContent='🌸 Chính xác!';}else{document.getElementById('feedback').textContent='Chưa đúng. Đáp án: '+q[1][q[2]];}document.getElementById('nextQuestion').style.display='inline-block';};a.appendChild(b);});}
+document.getElementById('nextQuestion').onclick=()=>{qi++;if(qi<qs.length)showQ();else{document.getElementById('question').textContent='Bạn đã hoàn thành!';document.getElementById('answers').innerHTML='';document.getElementById('feedback').textContent=`Kết quả: ${score}/${qs.length} câu đúng.`;document.getElementById('quizProgress').style.width='100%';document.getElementById('nextQuestion').style.display='none';document.getElementById('quizResult').innerHTML='<button class="btn primary" onclick="restartQuiz()">Làm lại bài kiểm tra</button>';}};function restartQuiz(){qi=0;score=0;showQ();}showQ();
 </script>
 </body>
 </html>
